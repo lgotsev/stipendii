@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стипендии УниБИТ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: служебен, спокоен, обяснява без жаргон - инструмент за отговорника по стипендии
+   IDEA: протокол на комисия - тъмносиня шапка, златна линия, таблици като в класиране
+   PICTURE: самото класиране и стъпките са картината
+   COLOUR and TYPE: тъмносиньо #1F2A44 + златно #C9A227 (палитрата на потребителя), Inter
+   LAYOUT: стъпки → файл → параметри → резултати с раздели; пояснение над всяка таблица */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#12151c);--card:light-dark(#ffffff,#1b2030);--ink:light-dark(#1b2232,#e8eaf0);--mute:light-dark(#5b6476,#a3abbd);
+--line:light-dark(#dde1e8,#2c3346);--navy:#1F2A44;--gold:#C9A227;--goldbg:light-dark(#f7efd4,#3a3218);--goldink:light-dark(#6b5310,#ecd37a);
+--ok:light-dark(#2e6b2f,#8fd48f);--okbg:light-dark(#e3f1e1,#1e3a22);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe3e1,#43201e);
+--chk:light-dark(#7a5c00,#f0cc55);--chkbg:light-dark(#fff3cc,#3d3410);--or:light-dark(#b8520f,#ffab70);--orbg:light-dark(#fde6d4,#432a17);
+--yel:light-dark(#8a6a00,#e8c547);--blue:light-dark(#1f5fa8,#8ab8f0);--bluebg:light-dark(#e2edf9,#1b2c45);--info:light-dark(#eef2fa,#1f2840);--infoink:light-dark(#22304f,#c6d3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:22px max(4vw,16px) 18px}
+header h1{font-size:clamp(22px,3vw,30px);font-weight:700}
+header p{margin:6px 0 0;color:#c9d1e3;max-width:72ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.step{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe5f2;font-size:14px;border:1px solid rgba(255,255,255,.12)}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.15);font-size:13px}
+.step.done b{background:var(--gold);color:var(--navy)}.step.cur{background:#fff;color:var(--navy)}.step.cur b{background:var(--navy);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:20px max(3vw,12px) 60px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card>h2{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;flex:none}
+.lead{color:var(--mute);margin:0 0 12px;max-width:85ch}
+.info{background:var(--info);color:var(--infoink);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.6}
+.info b{color:inherit}.info ul{margin:6px 0 0;padding-left:20px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--gold);background:var(--goldbg)}
+.drop svg{width:40px;height:40px;color:var(--gold)}
+.drop strong{display:block;font-size:17px;margin:6px 0 2px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.howto div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.howto b{display:block;color:var(--goldink);font-size:13px}
+.msg{border-radius:8px;padding:8px 12px;margin:6px 0;font-size:14px}
+.msg.e{background:var(--nobg);color:var(--no)}.msg.w{background:var(--chkbg);color:var(--chk)}.msg.o{background:var(--okbg);color:var(--ok)}
+details.warn summary{cursor:pointer;font-size:14px;color:var(--chk);padding:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}
+fieldset.req{border-color:var(--gold);background:var(--goldbg)}
+legend{font-weight:600;padding:0 6px;font-size:15px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 10px;align-items:center;margin:8px 0}
+.f label{font-size:14px}.f small{grid-column:1/-1;color:var(--mute);font-size:12.5px;line-height:1.45}
+input,select,button{font:inherit;font-size:16px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button{cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:42px}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+button.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+button.link{border:0;background:none;color:var(--goldink);padding:4px 6px;min-height:0;font-size:13px;text-decoration:underline}
+.dict{width:100%;border-collapse:collapse;font-size:14px}.dict td{padding:4px}.dict td:last-child{width:44px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.tab{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;min-height:38px}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab .c{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--goldbg);color:var(--goldink);font-size:12px;font-weight:600}
+.tab.warn{border-color:var(--gold)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.toolbar input{max-width:300px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.l-blue{color:var(--blue)}.l-no{color:var(--no)}.l-yel{color:var(--yel)}.l-or{color:var(--or)}.l-chk{color:var(--chk)}.l-ok{color:var(--ok)}
+.blk{margin:16px 0 6px;font-weight:700;font-size:15px;color:var(--navy);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+:root[data-theme=dark] .blk{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .blk{color:var(--gold)}}
+.blk small{font-weight:400;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:8px;font-size:13px;white-space:nowrap;position:sticky;top:0}
+.t td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t tr.no td{color:var(--no)}.t tr.chk td{color:var(--or)}.t tr.flag td{color:var(--yel)}.t tr.ch td{color:var(--blue)}
+.t tr.why td{background:var(--info);color:var(--infoink);font-size:13.5px}
+.t tr.why ol{margin:2px 0;padding-left:20px}.t tr.why p{margin:4px 0 0}
+.b{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.b.ok{background:none;color:inherit;padding-left:0}.b.res{background:none;color:inherit;padding-left:0;font-style:italic}.b.no{background:var(--nobg);color:var(--no)}
+.b.chk{background:var(--orbg);color:var(--or)}.b.flag{background:var(--chkbg);color:var(--yel)}.b.ch{background:var(--bluebg);color:var(--blue)}
+.empty{padding:16px;color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi small{color:var(--mute);font-size:13px}.kpi strong{display:block;font-size:clamp(24px,3vw,30px);line-height:1.1;margin:2px 0}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--mute)}
+.kpi.alert{border-color:var(--gold);background:var(--goldbg)}
+.doc h3{font-size:17px;margin:20px 0 6px;color:var(--navy)}
+:root[data-theme=dark] .doc h3{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .doc h3{color:var(--gold)}}
+.doc p,.doc li{max-width:90ch}.doc a{color:var(--goldink)}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hide{display:none!important}
+@media(max-width:600px){.f{grid-template-columns:1fr}.t{font-size:13px}.toolbar input{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Стипендии УниБИТ</h1>
+  <p>Класиране в съответствие с Правилата за кандидатстване и класиране за получаване на стипендии съгласно ПМС № 90/2000 г. през зимния семестър на учебната 2026/2027 година</p>
+  <div class="steps" id="steps">
+    <div class="step" data-s="1"><b>1</b>Зареждане на данни</div>
+    <div class="step" data-s="2"><b>2</b>Настройки (брой стипендии и параметри)</div>
+    <div class="step" data-s="3"><b>3</b>Преглед, избор на стипендия и корекции</div>
+    <div class="step" data-s="4"><b>4</b>Класиране (Excel)</div>
+  </div>
+</header>
+<main>
+<section class="card" id="sec-file">
+  <h2><span class="num">1</span>Данни</h2>
+  <p class="lead">Файлът (.xlsm или .xlsx) трябва да съдържа листа с отговорите от формуляра и работен лист, в който учебен отдел е нанесъл средния успех след проверка, както и коментари, където е необходимо.</p>
+  <label class="drop" id="drop" aria-label="Изберете файла">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg>
+    <strong id="dropT"></strong>
+    <span class="lead" id="dropS">Данните се обработват само в приложението и не са достъпни онлайн.</span>
+    <input type="file" id="file" accept=".xlsm,.xlsx,.xls" class="hide">
+  </label>
+  <div id="val"></div>
+  <div class="howto">
+    <div><b>Стъпка 1:</b> Изберете файла.</div>
+    <div><b>Стъпка 2:</b> Въведете брой стипендии по успех и брой стипендии по приоритетни направления (от разпределението).</div>
+    <div><b>Стъпка 3:</b> Прегледайте разделите. Отворете „Избор на стипендия“ и „За проверка“ и нанесете корекциите в колона „Корекция“.</div>
+    <div><b>Стъпка 4:</b> Свалете файла с класиранията (Excel).</div>
+  </div>
+</section>
+
+<section class="card" id="sec-par">
+  <h2><span class="num">2</span>Брой стипендии и настройки</h2>
+  <p class="lead">Моля да се въведат точните бройки отпускани стипендии за съответния семестър. Параметрите се запазват при следващо зареждане на приложението, но не и данните.</p>
+  <div class="grid">
+    <fieldset class="req"><legend>Брой стипендии (задължително)</legend>
+      <div class="f"><label for="q_succ">По успех</label><input type="number" min="0" step="1" id="q_succ" data-p="quotas.succ" placeholder="напр. 135"><small>Брой стипендии за семестъра.</small></div>
+      <div class="f"><label for="q_prio">Приоритетни направления</label><input type="number" min="0" step="1" id="q_prio" data-p="quotas.prio" placeholder="напр. 90"><small>Брой стипендии за приоритетни направления (2.2 и 4.6). Плащат се от отделни средства (35% по ПМС 90, чл. 2).</small></div>
+      <div class="f"><label for="q_li">Ниски доходи</label><input type="number" min="0" step="1" id="q_li" data-p="quotas.li" placeholder="без ограничение"><small>Оставете празно, ако всички допуснати получават.</small></div>
+      <div class="f"><label for="q_ach">Значими постижения</label><input type="number" min="0" step="1" id="q_ach" data-p="quotas.ach" placeholder="без ограничение"><small>До 5% от средствата (ПМС 90, чл. 8а). Празно = без ограничение.</small></div>
+    </fieldset>
+    <fieldset><legend>Прагове (среден успех)</legend>
+      <div class="f"><label for="t_succ">По успех</label><input type="number" step="0.01" id="t_succ" data-p="thr.succ"><small>Правила, разд. IV: не по-нисък от 5.50.</small></div>
+      <div class="f"><label for="t_prio">Приоритетни (прилаган)</label><input type="number" step="0.01" id="t_prio" data-p="thr.prio"><small>Прилага се 5.50 (след уточняване за всеки семестър). В текста на Правилата, разд. VII, т. 2 е записано 5.00.</small></div>
+      <div class="f"><label for="t_alt">Приоритетни (за сравнение)</label><input type="number" step="0.01" id="t_alt" data-p="thr.prioAlt"><small>Само за раздел „Приоритетни ≥ 5.00“ - показва кой би влязъл при другия праг.</small></div>
+      <div class="f"><label for="t_ach">Значими постижения</label><input type="number" step="0.01" id="t_ach" data-p="thr.ach"><small>Правила, разд. V: не по-нисък от 5.00.</small></div>
+      <div class="f"><label for="t_li">Ниски доходи</label><input type="number" step="0.01" id="t_li" data-p="thr.li"><small>Правила, разд. III: не по-нисък от 4.75.</small></div>
+      <div class="f"><label for="t_for">Чуждестранни, II+ курс</label><input type="number" step="0.01" id="t_for" data-p="thr.foreign"><small>Правила, разд. VI: от II курс нагоре, не по-нисък от 4.00. В I курс без оглед на успеха.</small></div>
+    </fieldset>
+    <fieldset><legend>Ниски доходи, семестър, направления</legend>
+      <div class="f"><label for="mw">МРЗ (евро)</label><input type="number" step="0.01" id="mw" data-p="mwEur"><small>Таванът за доход на член от семейството (Правила, разд. III).</small></div>
+      <div class="f"><label for="ss">Начало на семестъра (за майки/бащи)</label><input type="date" id="ss" data-p="semStart"><small>Детето трябва да е под 6 г. към тази дата.</small></div>
+      <div class="f"><label for="se">Край на семестъра</label><input type="date" id="se" data-p="semEnd"><small>Ако детето навършва 6 г. преди тази дата, правото за получаване на стипендия е само до края на семестъра (ПМС 90, чл. 3, ал. 5).</small></div>
+      <div class="f"><label for="pf">Приоритетни направления</label><input type="text" id="pf" data-p="prioFields"><small>Кодовете от началото на специалността, през запетая (ПМС 64/2016).</small></div>
+    </fieldset>
+  </div>
+  <fieldset style="margin-top:14px"><legend>Речник за бележките на учебния отдел</legend>
+    <p class="lead" style="margin:4px 0 8px">Коментарите в „Работен лист“ са свободен текст. Ако бележката съдържа някоя от думите по-долу (без значение главни/малки), се прилага действието вдясно. Всички бележки винаги се показват в „Защо?“. Добавете нов ред, ако учебен отдел използва нова формулировка или съкращение.</p>
+    <div class="scroll"><table class="dict"><tbody id="dict"></tbody></table></div>
+    <div class="rowbtns" style="margin-top:8px"><button type="button" id="addDict">Добави ред</button><button type="button" id="reset">Върни всички параметри по подразбиране</button></div>
+  </fieldset>
+</section>
+
+<section class="card" id="sec-res">
+  <h2><span class="num">3</span>Резултати</h2>
+  <div class="toolbar">
+    <div class="legend"><span class="l-yel">класиран с бележка</span><span class="l-blue">с право на избор</span><span class="l-or">за проверка (извън класирането)</span><span class="l-no">недопуснат</span></div>
+    <input type="text" id="q" placeholder="Търсене по име или фак. №" aria-label="Търсене">
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="view"></div>
+</section>
+
+<section class="card" id="sec-exp">
+  <h2><span class="num">4</span>Класиране (Excel)</h2>
+  <p class="lead">Файлът винаги отразява текущото състояние: преди корекциите - класирането по оригиналния файл; след тях - актуализираното класиране, с лист „Корекции“. Съдържа всички раздели като отделни листове, с цветовете, причините и бележките, плюс лист „Правила и параметри“.</p>
+  <div class="rowbtns"><button type="button" id="corrBtn" disabled>Нанесени корекции (0)</button><button class="gold" type="button" id="exp" disabled>Изтегли класирането</button><button class="link hide" type="button" id="corrClear">Изчисти всички корекции</button><span id="expMsg" class="lead" style="margin:0"></span></div>
+  <div id="corrList" class="hide" style="margin-top:12px"></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+/*CORE*/
+</script>
+<script>
+/*UI*/
+</script>
+</body>
+</html>

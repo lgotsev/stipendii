@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стипендии УниБИТ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: служебен, спокоен, обяснява без жаргон - инструмент за отговорника по стипендии
+   IDEA: протокол на комисия - тъмносиня шапка, златна линия, таблици като в класиране
+   PICTURE: самото класиране и стъпките са картината
+   COLOUR and TYPE: тъмносиньо #1F2A44 + златно #C9A227 (палитрата на потребителя), Inter
+   LAYOUT: стъпки → файл → параметри → резултати с раздели; пояснение над всяка таблица */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#12151c);--card:light-dark(#ffffff,#1b2030);--ink:light-dark(#1b2232,#e8eaf0);--mute:light-dark(#5b6476,#a3abbd);
+--line:light-dark(#dde1e8,#2c3346);--navy:#1F2A44;--gold:#C9A227;--goldbg:light-dark(#f7efd4,#3a3218);--goldink:light-dark(#6b5310,#ecd37a);
+--ok:light-dark(#2e6b2f,#8fd48f);--okbg:light-dark(#e3f1e1,#1e3a22);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe3e1,#43201e);
+--chk:light-dark(#7a5c00,#f0cc55);--chkbg:light-dark(#fff3cc,#3d3410);--or:light-dark(#b8520f,#ffab70);--orbg:light-dark(#fde6d4,#432a17);
+--yel:light-dark(#8a6a00,#e8c547);--blue:light-dark(#1f5fa8,#8ab8f0);--bluebg:light-dark(#e2edf9,#1b2c45);--info:light-dark(#eef2fa,#1f2840);--infoink:light-dark(#22304f,#c6d3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:22px max(4vw,16px) 18px}
+header h1{font-size:clamp(22px,3vw,30px);font-weight:700}
+header p{margin:6px 0 0;color:#c9d1e3;max-width:72ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.step{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);color:#dfe5f2;font-size:14px;border:1px solid rgba(255,255,255,.12)}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.15);font-size:13px}
+.step.done b{background:var(--gold);color:var(--navy)}.step.cur{background:#fff;color:var(--navy)}.step.cur b{background:var(--navy);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:20px max(3vw,12px) 60px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card>h2{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;flex:none}
+.lead{color:var(--mute);margin:0 0 12px;max-width:85ch}
+.info{background:var(--info);color:var(--infoink);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.6}
+.info b{color:inherit}.info ul{margin:6px 0 0;padding-left:20px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--gold);background:var(--goldbg)}
+.drop svg{width:40px;height:40px;color:var(--gold)}
+.drop strong{display:block;font-size:17px;margin:6px 0 2px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.howto div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.howto b{display:block;color:var(--goldink);font-size:13px}
+.msg{border-radius:8px;padding:8px 12px;margin:6px 0;font-size:14px}
+.msg.e{background:var(--nobg);color:var(--no)}.msg.w{background:var(--chkbg);color:var(--chk)}.msg.o{background:var(--okbg);color:var(--ok)}
+details.warn summary{cursor:pointer;font-size:14px;color:var(--chk);padding:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}
+fieldset.req{border-color:var(--gold);background:var(--goldbg)}
+legend{font-weight:600;padding:0 6px;font-size:15px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 10px;align-items:center;margin:8px 0}
+.f label{font-size:14px}.f small{grid-column:1/-1;color:var(--mute);font-size:12.5px;line-height:1.45}
+input,select,button{font:inherit;font-size:16px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button{cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:42px}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+button.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+button.link{border:0;background:none;color:var(--goldink);padding:4px 6px;min-height:0;font-size:13px;text-decoration:underline}
+.dict{width:100%;border-collapse:collapse;font-size:14px}.dict td{padding:4px}.dict td:last-child{width:44px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.tab{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;min-height:38px}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab .c{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--goldbg);color:var(--goldink);font-size:12px;font-weight:600}
+.tab.warn{border-color:var(--gold)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.toolbar input{max-width:300px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:currentColor}
+.l-blue{color:var(--blue)}.l-no{color:var(--no)}.l-yel{color:var(--yel)}.l-or{color:var(--or)}.l-chk{color:var(--chk)}.l-ok{color:var(--ok)}
+.blk{margin:16px 0 6px;font-weight:700;font-size:15px;color:var(--navy);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+:root[data-theme=dark] .blk{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .blk{color:var(--gold)}}
+.blk small{font-weight:400;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:8px;font-size:13px;white-space:nowrap;position:sticky;top:0}
+.t td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t tr.no td{color:var(--no)}.t tr.chk td{color:var(--or)}.t tr.flag td{color:var(--yel)}.t tr.ch td{color:var(--blue)}
+.t tr.why td{background:var(--info);color:var(--infoink);font-size:13.5px}
+.t tr.why ol{margin:2px 0;padding-left:20px}.t tr.why p{margin:4px 0 0}
+.b{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.b.ok{background:none;color:inherit;padding-left:0}.b.res{background:none;color:inherit;padding-left:0;font-style:italic}.b.no{background:var(--nobg);color:var(--no)}
+.b.chk{background:var(--orbg);color:var(--or)}.b.flag{background:var(--chkbg);color:var(--yel)}.b.ch{background:var(--bluebg);color:var(--blue)}
+.empty{padding:16px;color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi small{color:var(--mute);font-size:13px}.kpi strong{display:block;font-size:clamp(24px,3vw,30px);line-height:1.1;margin:2px 0}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--mute)}
+.kpi.alert{border-color:var(--gold);background:var(--goldbg)}
+.doc h3{font-size:17px;margin:20px 0 6px;color:var(--navy)}
+:root[data-theme=dark] .doc h3{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .doc h3{color:var(--gold)}}
+.doc p,.doc li{max-width:90ch}.doc a{color:var(--goldink)}
+.rowbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hide{display:none!important}
+@media(max-width:600px){.f{grid-template-columns:1fr}.t{font-size:13px}.toolbar input{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Стипендии УниБИТ</h1>
+  <p>Класиране в съответствие с Правилата за кандидатстване и класиране за получаване на стипендии съгласно ПМС № 90/2000 г. през зимния семестър на учебната 2026/2027 година</p>
+  <div class="steps" id="steps">
+    <div class="step" data-s="1"><b>1</b>Зареждане на данни</div>
+    <div class="step" data-s="2"><b>2</b>Настройки (брой стипендии и параметри)</div>
+    <div class="step" data-s="3"><b>3</b>Преглед, избор на стипендия и корекции</div>
+    <div class="step" data-s="4"><b>4</b>Класиране (Excel)</div>
+  </div>
+</header>
+<main>
+<section class="card" id="sec-file">
+  <h2><span class="num">1</span>Данни</h2>
+  <p class="lead">Файлът (.xlsm или .xlsx) трябва да съдържа листа с отговорите от формуляра и работен лист, в който учебен отдел е нанесъл средния успех след проверка, както и коментари, където е необходимо.</p>
+  <label class="drop" id="drop" aria-label="Изберете файла">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5 12 11l2.5 2.5"/></svg>
+    <strong id="dropT"></strong>
+    <span class="lead" id="dropS">Данните се обработват само в приложението и не са достъпни онлайн.</span>
+    <input type="file" id="file" accept=".xlsm,.xlsx,.xls" class="hide">
+  </label>
+  <div id="val"></div>
+  <div class="howto">
+    <div><b>Стъпка 1:</b> Изберете файла.</div>
+    <div><b>Стъпка 2:</b> Въведете брой стипендии по успех и брой стипендии по приоритетни направления (от разпределението).</div>
+    <div><b>Стъпка 3:</b> Прегледайте разделите. Отворете „Избор на стипендия“ и „За проверка“ и нанесете корекциите в колона „Корекция“.</div>
+    <div><b>Стъпка 4:</b> Свалете файла с класиранията (Excel).</div>
+  </div>
+</section>
+
+<section class="card" id="sec-par">
+  <h2><span class="num">2</span>Брой стипендии и настройки</h2>
+  <p class="lead">Моля да се въведат точните бройки отпускани стипендии за съответния семестър. Параметрите се запазват при следващо зареждане на приложението, но не и данните.</p>
+  <div class="grid">
+    <fieldset class="req"><legend>Брой стипендии (задължително)</legend>
+      <div class="f"><label for="q_succ">По успех</label><input type="number" min="0" step="1" id="q_succ" data-p="quotas.succ" placeholder="напр. 135"><small>Брой стипендии за семестъра.</small></div>
+      <div class="f"><label for="q_prio">Приоритетни направления</label><input type="number" min="0" step="1" id="q_prio" data-p="quotas.prio" placeholder="напр. 90"><small>Брой стипендии за приоритетни направления (2.2 и 4.6). Плащат се от отделни средства (35% по ПМС 90, чл. 2).</small></div>
+      <div class="f"><label for="q_li">Ниски доходи</label><input type="number" min="0" step="1" id="q_li" data-p="quotas.li" placeholder="без ограничение"><small>Оставете празно, ако всички допуснати получават.</small></div>
+      <div class="f"><label for="q_ach">Значими постижения</label><input type="number" min="0" step="1" id="q_ach" data-p="quotas.ach" placeholder="без ограничение"><small>До 5% от средствата (ПМС 90, чл. 8а). Празно = без ограничение.</small></div>
+    </fieldset>
+    <fieldset><legend>Прагове (среден успех)</legend>
+      <div class="f"><label for="t_succ">По успех</label><input type="number" step="0.01" id="t_succ" data-p="thr.succ"><small>Правила, разд. IV: не по-нисък от 5.50.</small></div>
+      <div class="f"><label for="t_prio">Приоритетни (прилаган)</label><input type="number" step="0.01" id="t_prio" data-p="thr.prio"><small>Прилага се 5.50 (след уточняване за всеки семестър). В текста на Правилата, разд. VII, т. 2 е записано 5.00.</small></div>
+      <div class="f"><label for="t_alt">Приоритетни (за сравнение)</label><input type="number" step="0.01" id="t_alt" data-p="thr.prioAlt"><small>Само за раздел „Приоритетни ≥ 5.00“ - показва кой би влязъл при другия праг.</small></div>
+      <div class="f"><label for="t_ach">Значими постижения</label><input type="number" step="0.01" id="t_ach" data-p="thr.ach"><small>Правила, разд. V: не по-нисък от 5.00.</small></div>
+      <div class="f"><label for="t_li">Ниски доходи</label><input type="number" step="0.01" id="t_li" data-p="thr.li"><small>Правила, разд. III: не по-нисък от 4.75.</small></div>
+      <div class="f"><label for="t_for">Чуждестранни, II+ курс</label><input type="number" step="0.01" id="t_for" data-p="thr.foreign"><small>Правила, разд. VI: от II курс нагоре, не по-нисък от 4.00. В I курс без оглед на успеха.</small></div>
+    </fieldset>
+    <fieldset><legend>Ниски доходи, семестър, направления</legend>
+      <div class="f"><label for="mw">МРЗ (евро)</label><input type="number" step="0.01" id="mw" data-p="mwEur"><small>Таванът за доход на член от семейството (Правила, разд. III).</small></div>
+      <div class="f"><label for="ss">Начало на семестъра (за майки/бащи)</label><input type="date" id="ss" data-p="semStart"><small>Детето трябва да е под 6 г. към тази дата.</small></div>
+      <div class="f"><label for="se">Край на семестъра</label><input type="date" id="se" data-p="semEnd"><small>Ако детето навършва 6 г. преди тази дата, правото за получаване на стипендия е само до края на семестъра (ПМС 90, чл. 3, ал. 5).</small></div>
+      <div class="f"><label for="pf">Приоритетни направления</label><input type="text" id="pf" data-p="prioFields"><small>Кодовете от началото на специалността, през запетая (ПМС 64/2016).</small></div>
+    </fieldset>
+  </div>
+  <fieldset style="margin-top:14px"><legend>Речник за бележките на учебния отдел</legend>
+    <p class="lead" style="margin:4px 0 8px">Коментарите в „Работен лист“ са свободен текст. Ако бележката съдържа някоя от думите по-долу (без значение главни/малки), се прилага действието вдясно. Всички бележки винаги се показват в „Защо?“. Добавете нов ред, ако учебен отдел използва нова формулировка или съкращение.</p>
+    <div class="scroll"><table class="dict"><tbody id="dict"></tbody></table></div>
+    <div class="rowbtns" style="margin-top:8px"><button type="button" id="addDict">Добави ред</button><button type="button" id="reset">Върни всички параметри по подразбиране</button></div>
+  </fieldset>
+</section>
+
+<section class="card" id="sec-res">
+  <h2><span class="num">3</span>Резултати</h2>
+  <div class="toolbar">
+    <div class="legend"><span class="l-yel">класиран с бележка</span><span class="l-blue">с право на избор</span><span class="l-or">за проверка (извън класирането)</span><span class="l-no">недопуснат</span></div>
+    <input type="text" id="q" placeholder="Търсене по име или фак. №" aria-label="Търсене">
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="view"></div>
+</section>
+
+<section class="card" id="sec-exp">
+  <h2><span class="num">4</span>Класиране (Excel)</h2>
+  <p class="lead">Файлът винаги отразява текущото състояние: преди корекциите - класирането по оригиналния файл; след тях - актуализираното класиране, с лист „Корекции“. Съдържа всички раздели като отделни листове, с цветовете, причините и бележките, плюс лист „Правила и параметри“.</p>
+  <div class="rowbtns"><button type="button" id="corrBtn" disabled>Нанесени корекции (0)</button><button class="gold" type="button" id="exp" disabled>Изтегли класирането</button><button class="link hide" type="button" id="corrClear">Изчисти всички корекции</button><span id="expMsg" class="lead" style="margin:0"></span></div>
+  <div id="corrList" class="hide" style="margin-top:12px"></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+/* ===== Логика по ПМС 90/2000 и Правилата на УниБИТ 2026/2027 ===== */
+var CORE = (function () {
+  var DEFAULTS = {
+    quotas: { succ: '', prio: '', li: '', ach: '' },
+    thr: { succ: 5.5, prio: 5.5, prioAlt: 5.0, ach: 5.0, li: 4.75, foreign: 4.0 },
+    mwEur: 620.20,
+    semStart: '2026-10-01', semEnd: '2027-02-28',
+    prioFields: '2.2, 4.6',
+    dict: [
+      { k: 'платено', a: 'no' }, { k: 'защит', a: 'no' },
+      { k: 'няма оценка', a: 'check' }, { k: 'няма зимен', a: 'check' },
+      { k: 'задочно, прехвърлена', a: 'orange' }, { k: 'няма печати', a: 'orange' },
+      { k: 'без ниски доходи', a: 'no_li' }, { k: 'няма документи за доходи', a: 'no_li' },
+      { k: 'не може за ниски доходи', a: 'no_li' }
+    ]
+  };
+  var ACTIONS = {
+    no: 'недопуснат(а) за всички стипендии',
+    check: 'за проверка (не се класира)',
+    orange: 'класира се, но е за проверка (оранжево)',
+    no_li: 'недопуснат(а) само за ниски доходи',
+    info: 'само се показва'
+  };
+  var CATS = [
+    ['succ', /успех над 5[.,]5/, 'по успех'],
+    ['prio', /приоритетн/, 'приоритетни направления'],
+    ['li', /ниски доходи/, 'ниски доходи'],
+    ['dis', /неравностойно/, 'неравностойно положение'],
+    ['par', /майки и бащи/, 'майки/бащи с деца до 6 г.'],
+    ['for', /чуждестранни/, 'чуждестранни студенти'],
+    ['ach', /значими постижения/, 'значими постижения']
+  ];
+  var CATNAME = {}; CATS.forEach(function (c) { CATNAME[c[0]] = c[2]; });
+
+  var FORM_COLS = [
+    ['ts', /клеймо/, 'Клеймо за време', false],
+    ['phone', /телефон/, 'Мобилен телефон за контакт', false],
+    ['email', /имейл/, 'Имейл адрес', true],
+    ['name', /име, презиме/, 'Име, презиме и фамилия', true],
+    ['pid', /егн/, 'ЕГН/ЛНЧ', false],
+    ['fn', /факултетен/, 'Факултетен номер', true],
+    ['course', /^курс/, 'Курс', true],
+    ['oks', /^окс/, 'ОКС', true],
+    ['specB', /бакалаври/, 'Бакалаври: направление, специалност', true],
+    ['specM', /магистри/, 'Магистри: направление, специалност', true],
+    ['kind', /стипендия за студенти/, 'СТИПЕНДИЯ ЗА СТУДЕНТИ:', true],
+    ['grade', /^среден успех/, 'Среден успех', true],
+    ['income', /доход на член/, 'Среден месечен доход на член от семейството', true],
+    ['basis', /основание за стипендия за неравностойно/, 'Основание за стипендия за неравностойно положение', true],
+    ['child', /име на детето/, 'Име на детето под 6 г.', true],
+    ['dob', /дата на раждане на детето/, 'Дата на раждане на детето', true],
+    ['final', /настоящото заявление/, 'Настоящото заявление:', true]
+  ];
+  var WORK_COLS = [
+    ['name', /име, презиме/, 'Име, презиме и фамилия', true],
+    ['email', /имейл/, 'Имейл адрес', true],
+    ['ver', /след проверка/, 'Успех след проверка', true],
+    ['vw', /верификация.*зимен/, 'уч. отдел верификация / зимен', false],
+    ['vs', /верификация.*летен/, 'уч. отдел верификация / летен', false],
+    ['comment', /^коментар/, 'Коментар', true]
+  ];
+
+  function norm(v) { return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function num(v) {
+    if (v == null || v === '') return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var x = parseFloat(String(v).replace(',', '.').replace(/[^\d.\-]/g, ''));
+    return isFinite(x) ? x : null;
+  }
+  function r3(x) { return Math.round(x * 1000) / 1000; }
+  function fmt(x, d) { return x == null ? '-' : Number(x).toFixed(d == null ? 2 : d); }
+  function day(d) {
+    if (Object.prototype.toString.call(d) !== '[object Date]' || isNaN(d)) return null;
+    var t = new Date(d.getTime() + 12 * 3600e3);
+    return new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  }
+  function parseDay(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function dstr(d) { return d ? ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear() : '-'; }
+  function findCols(headers, spec) {
+    var out = {}, missing = [];
+    spec.forEach(function (c) {
+      var idx = -1;
+      for (var i = 0; i < headers.length; i++) { if (c[1].test(norm(headers[i]))) { idx = i; break; } }
+      out[c[0]] = idx;
+      if (idx < 0 && c[3]) missing.push(c[2]);
+    });
+    return { cols: out, missing: missing };
+  }
+  function splitKind(k) { return String(k || '').split(/,\s*(?![^()]*\))/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var REG = {}; var i;
+  for (i = 41; i <= 49; i++) REG[i] = 'Северна Македония';
+  for (i = 71; i <= 89; i++) REG[i] = 'Сърбия';
+  for (i = 91; i <= 96; i++) REG[i] = 'Косово';
+  function idHint(p) {
+    var d = String(p || '').replace(/\D/g, '');
+    if (d.length === 13) { var c = REG[+d.slice(7, 9)]; return c ? 'ЕМБГ → вероятно ' + c : 'ЕМБГ → държавата не личи'; }
+    if (d.length === 10 && d.slice(0, 3) === '100') return 'ЛНЧ - държавата не личи';
+    if (d.length === 10) return 'ЕГН - възможно постоянно пребиваващ (т. 5)';
+    return 'нестандартен номер';
+  }
+
+  /* ---------- Четене и проверка на входа ---------- */
+  function load(wb) {
+    var errors = [], warnings = [];
+    var names = wb.SheetNames;
+    var fName = names.filter(function (n) { return /формуляр/i.test(n); })[0];
+    var wName = names.filter(function (n) { return /работен/i.test(n); })[0];
+    if (!fName) errors.push('Не намерих лист с отговорите от формуляра (името трябва да съдържа „формуляр“). Листове във файла: ' + names.join(', ') + '.');
+    if (!wName) errors.push('Не намерих лист „Работен лист“ на учебния отдел (името трябва да съдържа „работен“). Листове във файла: ' + names.join(', ') + '.');
+    if (errors.length) return { errors: errors, warnings: warnings };
+    var F = XLSX.utils.sheet_to_json(wb.Sheets[fName], { header: 1, raw: true, defval: null });
+    var W = XLSX.utils.sheet_to_json(wb.Sheets[wName], { header: 1, raw: true, defval: null });
+    var fc = findCols(F[0] || [], FORM_COLS), wc = findCols(W[0] || [], WORK_COLS);
+    fc.missing.forEach(function (m) { errors.push('В листа „' + fName + '“ липсва колона „' + m + '“.'); });
+    wc.missing.forEach(function (m) { errors.push('В листа „' + wName + '“ липсва колона „' + m + '“.'); });
+    if (errors.length) return { errors: errors, warnings: warnings };
+    var C = fc.cols, D = wc.cols;
+    if (/лв|лева/i.test(String(F[0][C.income]))) warnings.push('Заглавието на колоната за доход във формуляра е „' + String(F[0][C.income]).trim() + '“, но от 01.01.2026 доходите са в евро - стойностите се приемат за евро. Коригирайте формуляра за следващата кампания.');
+    var work = {};
+    for (var r = 1; r < W.length; r++) {
+      var row = W[r]; if (!row || !row[D.name]) continue;
+      var em = norm(row[D.email]); if (!em) continue;
+      var extra = [];
+      [D.vw, D.vs].forEach(function (ci) {
+        if (ci < 0) return; var t = String(row[ci] == null ? '' : row[ci]);
+        if (/[а-яa-z]/i.test(t) && !/не се търси/i.test(t)) extra.push(t.trim());
+      });
+      var ver = num(row[D.ver]);
+      work[em] = { ver: ver && ver > 0 ? ver : null, verRaw: row[D.ver], comment: row[D.comment] ? String(row[D.comment]).trim() : '', extra: extra };
+    }
+    var students = [], seen = {}, unknownKinds = {};
+    for (r = 1; r < F.length; r++) {
+      row = F[r]; if (!row || !row[C.name]) continue;
+      var email = norm(row[C.email]);
+      var s = {
+        row: r + 1, email: email,
+        name: String(row[C.name]).replace(/\s+/g, ' ').trim(),
+        ts: Object.prototype.toString.call(row[C.ts]) === '[object Date]' ? row[C.ts].getTime() : r,
+        pidHint: C.pid >= 0 ? idHint(row[C.pid]) : '-',
+        phone: C.phone >= 0 && row[C.phone] != null ? String(row[C.phone]).trim() : '',
+        fn: row[C.fn] == null ? '' : String(row[C.fn]).trim(),
+        course: num(row[C.course]), oks: row[C.oks] ? String(row[C.oks]).trim() : '',
+        spec: String(row[C.specB] || row[C.specM] || '').trim(),
+        kind: String(row[C.kind] || ''), decl: num(row[C.grade]),
+        income: num(row[C.income]), basis: row[C.basis] ? String(row[C.basis]).trim() : '',
+        child: row[C.child] ? String(row[C.child]).trim() : '', dob: day(row[C.dob]),
+        final: /окончателно/i.test(String(row[C.final] || '')) && !/не е окончателно|ще прав/i.test(String(row[C.final] || ''))
+      };
+      var m = s.spec.match(/^\s*(\d+\.\d+)/); s.specCode = m ? m[1] : '';
+      s.cats = {};
+      splitKind(s.kind).forEach(function (piece) {
+        var p = norm(piece), hit = false;
+        CATS.forEach(function (c) { if (c[1].test(p)) { s.cats[c[0]] = true; hit = true; } });
+        if (!hit) unknownKinds[piece] = (unknownKinds[piece] || 0) + 1;
+      });
+      if (!Object.keys(s.cats).length) warnings.push('Ред ' + s.row + ' (' + s.name + '): не е посочен разпознаваем вид стипендия.');
+      if (s.decl == null) warnings.push('Ред ' + s.row + ' (' + s.name + '): деклариран успех „' + row[C.grade] + '“ не е число.');
+      if (seen[email]) warnings.push('Имейлът ' + email + ' е подал повече от едно заявление (редове ' + seen[email] + ' и ' + s.row + '). Използват се и двете - проверете.');
+      seen[email] = s.row;
+      var w = work[email];
+      if (!w) { warnings.push('Ред ' + s.row + ' (' + s.name + '): няма ред в „' + wName + '“ с имейл ' + email + ' - няма проверен успех и бележки.'); w = { ver: null, comment: '', extra: [] }; }
+      s.ver = w.ver; s.note = [w.comment].concat(w.extra).filter(Boolean).join(' | ');
+      students.push(s);
+    }
+    Object.keys(unknownKinds).forEach(function (k) {
+      warnings.push('Непознат вид стипендия в колона „СТИПЕНДИЯ ЗА СТУДЕНТИ“: „' + k + '“ (' + unknownKinds[k] + ' заявл.). Не се отчита - проверете дали формулярът не е променен.');
+    });
+    if (!students.length) errors.push('В листа „' + fName + '“ няма заявления.');
+    return { errors: errors, warnings: warnings, students: students, fName: fName, wName: wName };
+  }
+
+  /* ---------- Правила ---------- */
+  function evaluate(students, P, choices) {
+    choices = choices || {};
+    var T = P.thr, mwBgn = P.mwEur;
+    var semStart = parseDay(P.semStart), semEnd = parseDay(P.semEnd);
+    var fields = String(P.prioFields).split(/[,;\s]+/).filter(Boolean);
+    var q = {}; ['succ', 'prio', 'li', 'ach'].forEach(function (k) { var v = parseInt(P.quotas[k], 10); q[k] = isFinite(v) && v >= 0 ? v : null; });
+
+    students.forEach(function (s) {
+      var n = norm(s.note); s.act = {}; s.actNotes = {};
+      (P.dict || []).forEach(function (d) {
+        if (d.k && n.indexOf(norm(d.k)) >= 0) { s.act[d.a] = true; (s.actNotes[d.a] = s.actNotes[d.a] || []).push(d.k); }
+      });
+      s.dec = s.dec || {};
+      if (s.dec.note === 'reject') { delete s.act.orange; delete s.act.check; }
+      s.rejected = s.dec.note === 'confirm';
+      if (s.rejected) s.act.no = true;
+      s.g = s.ver != null ? r3(s.ver) : null;
+    });
+    function noteTxt(s) { return 'бележка на учебния отдел: „' + s.note + '“'; }
+    function noTxt(s) { return s.rejected ? 'Отпада - бележката на учебния отдел е потвърдена („' + s.note + '“)' : null; }
+    function hard(s) {
+      var r = [];
+      if (s.course === 1) r.push('I курс, I семестър - в първи семестър на първи курс стипендии не се отпускат (Правила, общи условия)');
+      if (s.act.no) r.push(noTxt(s) || 'Недопуснат(а) - ' + noteTxt(s));
+      return r;
+    }
+    function check(s) {
+      var r = [];
+      if (s.act.check) r.push('За проверка - ' + noteTxt(s));
+      if (s.ver == null) r.push('Няма „Успех след проверка“ от учебния отдел');
+      return r;
+    }
+    function orange(s) { return s.act.orange ? ['Класира се, но е за проверка - ' + noteTxt(s)] : []; }
+
+    /* --- По право --- */
+    var R = {};
+    students.forEach(function (s) {
+      R[s.row] = {};
+      if (s.cats['for']) {
+        var g = s.ver, o;
+        if (s.act.no) o = { st: 'no', why: [noTxt(s) || 'Без право - ' + noteTxt(s)] };
+        else if (s.act.check) o = { st: 'check', why: ['За проверка - ' + noteTxt(s)] };
+        else if (s.course === 1) o = { st: 'ok', why: ['I курс - стипендия без оглед на успеха, 12 месеца (Правила, разд. VI)'] };
+        else if (g == null) o = { st: 'check', why: ['II или по-горен курс - няма проверен успех от учебния отдел (деклариран: ' + fmt(s.decl) + '); въведете проверения успех (Правила, разд. VI: не по-нисък от ' + fmt(T.foreign) + ')'] };
+        else if (r3(g) >= T.foreign) o = { st: 'ok', why: ['II или по-горен курс - успех ' + fmt(g) + ' ≥ ' + fmt(T.foreign) + ' (Правила, разд. VI)'] };
+        else o = { st: 'no', why: ['II или по-горен курс - успех ' + fmt(g) + ' < ' + fmt(T.foreign) + ' (Правила, разд. VI)'] };
+        if (s.dec.egn === 'reject' && o.st === 'ok') o = { st: 'no', why: ['Отпада след проверка: не е приет(а) по спогодба или акт на МС (т. 4)'] };
+        o.why.push('Гражданство по идентификатора: ' + s.pidHint + ' - правото е само за граждани на Албания, Косово, Молдова, Сев. Македония, Украйна и Сърбия; да се потвърди');
+        R[s.row]['for'] = o;
+      }
+      if (s.cats.dis) {
+        if (s.act.no) o = { st: 'no', why: [noTxt(s) || 'Без право - ' + noteTxt(s)] };
+        else if (s.act.check) o = { st: 'check', why: ['За проверка - ' + noteTxt(s)] };
+        else if (!s.basis) o = { st: 'check', why: ['Не е посочено основание (А–Д) - за проверка'] };
+        else o = { st: 'ok', why: ['Декларирано основание: ' + s.basis + ' (Правила, разд. I) - 12 месеца, без праг на успех', 'Документите (смъртен акт / ТЕЛК / мярка за закрила) не са проверявани; за основания А, Б и Г - до 26 г.'] };
+        R[s.row].dis = o;
+      }
+      if (s.cats.par) {
+        var six = s.dob ? new Date(s.dob.getFullYear() + 6, s.dob.getMonth(), s.dob.getDate()) : null;
+        var cw = 'Дете: ' + (s.child || '?') + (s.dob ? ', родено ' + dstr(s.dob) + ' (навършва 6 г. на ' + dstr(six) + ')' : ', няма дата на раждане');
+        if (s.act.no) o = { st: 'no', why: [cw, noTxt(s) || 'Без право - ' + noteTxt(s)] };
+        else if (s.act.check) o = { st: 'check', why: [cw, 'За проверка - ' + noteTxt(s)] };
+        else if (!six) o = { st: 'check', why: [cw, 'Липсва дата на раждане на детето - за проверка'] };
+        else if (six <= semStart) o = { st: 'no', why: [cw, 'Детето е навършило 6 г. преди началото на семестъра (' + dstr(semStart) + ')'] };
+        else if (six <= semEnd) o = { st: 'ok', short: true, why: [cw, 'Право по право само до края на семестъра, в който детето навършва 6 г. (ПМС 90, чл. 3, ал. 5) - НЕ за 12 месеца', 'Документите (акт за раждане) не са проверявани'] };
+        else o = { st: 'ok', why: [cw, 'Дете под 6 г. - 12 месеца, без праг на успех (Правила, разд. II; ПМС 90, чл. 3)', 'Документите (акт за раждане) не са проверявани'] };
+        if (s.dec.child === 'reject' && o.st === 'ok') o = { st: 'no', why: [cw, 'Отпада след проверка на правото (дете до 6 г.)'] };
+        o.child = cw;
+        R[s.row].par = o;
+      }
+      s.right = R[s.row];
+      s.rightOk = ['for', 'dis', 'par'].some(function (k) { return R[s.row][k] && R[s.row][k].st === 'ok'; });
+      s.choiceRight = (R[s.row].dis && R[s.row].dis.st === 'ok') || (R[s.row].par && R[s.row].par.st === 'ok');
+    });
+
+    /* --- Ниски доходи: допустимост --- */
+    students.forEach(function (s) {
+      if (!s.cats.li) return;
+      var r = hard(s);
+      if (s.act.no_li) r.push('Недопуснат(а) за ниски доходи - ' + noteTxt(s));
+      if (s.income == null) r.push('Не е посочен доход на член от семейството');
+      else if (s.income > mwBgn) r.push('Доход ' + fmt(s.income) + ' € > МРЗ ' + fmt(P.mwEur) + ' €');
+      if (s.g != null && s.g < T.li) r.push('Проверен успех ' + fmt(s.g, 3) + ' < ' + fmt(T.li));
+      if (r.length) { s.li = { st: 'no', why: r }; return; }
+      var c = check(s);
+      if (c.length) { s.li = { st: 'check', why: c }; return; }
+      s.li = { st: 'ok', why: ['Доход ' + fmt(s.income) + ' € ≤ МРЗ ' + fmt(P.mwEur) + ' €', 'Проверен успех ' + fmt(s.g, 3) + ' ≥ ' + fmt(T.li) + ' (Правила, разд. III)'] };
+    });
+
+    /* --- Класиране по успех / приоритетни --- */
+    function rankList(list, quota) {
+      list.sort(function (a, b) { return (b.g - a.g) || (a.ts - b.ts); });
+      list.forEach(function (s, i) {
+        s._place = 1 + list.filter(function (x) { return x.g > s.g; }).length;
+        s._appr = quota == null ? null : i < quota;
+      });
+      return list;
+    }
+    function succView() {
+      var ok = [], choice = [], chk = [], no = [];
+      students.forEach(function (s) {
+        if (!s.cats.succ) return;
+        var r = hard(s);
+        if (s.cats['for']) r.push('Чуждестранен студент по спогодба - получава стипендия по право + приоритетни, не участва по успех (ПМС 90, чл. 2, ал. 1: средствата за успех са за студентите по т. 1 и т. 5). Ако е приет като постоянно пребиваващ (т. 5) - да се коригира');
+        if (s.g != null && s.g < T.succ) r.push('Проверен успех ' + fmt(s.g, 3) + ' < ' + fmt(T.succ) + ' (Правила, разд. IV)');
+        if (r.length) { no.push({ s: s, why: r }); return; }
+        var c = check(s);
+        if (c.length) { chk.push({ s: s, why: c }); return; }
+        var base = ['Проверен успех ' + fmt(s.g, 3) + ' ≥ ' + fmt(T.succ) + ' (Правила, разд. IV)'];
+        if (s.choiceRight && (choices[s.email] || 'right') !== 'succ') {
+          choice.push({ s: s, why: base.concat(['Има право и на стипендия по право (' + (s.right.dis && s.right.dis.st === 'ok' ? 'неравностойно положение' : 'майка/баща') + '). По право и по успех не се съчетават - избира една. Избрано: по право']) }); return;
+        }
+        if (s.li && s.li.st === 'ok' && (choices[s.email] || 'succ') === 'li') {
+          choice.push({ s: s, why: base.concat(['Има право и на стипендия за ниски доходи. Двете не се съчетават (ПМС 90, чл. 4, ал. 7) - избира една. Избрано: ниски доходи']) }); return;
+        }
+        ok.push({ s: s, why: base.concat(orange(s)) });
+      });
+      rankList(ok.map(function (x) { return x.s; }), q.succ);
+      ok.sort(function (a, b) { return (b.s.g - a.s.g) || (a.s.ts - b.s.ts); });
+      ok.forEach(function (x) { x.s.succ = { st: 'ok', place: x.s._place, appr: x.s._appr, why: x.why }; });
+      var okS = ok.map(function (x) { return x.s; });
+      choice.forEach(function (x) { var pl = 1 + okS.filter(function (y) { return y.g > x.s.g; }).length; x.place = pl; x.s.succ = { st: 'choice', place: pl, why: x.why.concat(['При избор „по успех“ - място ' + pl + (q.succ != null ? (pl <= q.succ ? ' (в рамките на бройките)' : ' (извън бройките)') : '')]) }; x.why = x.s.succ.why; });
+      chk.forEach(function (x) { x.s.succ = { st: 'check', why: x.why }; });
+      no.forEach(function (x) { x.s.succ = { st: 'no', why: x.why }; });
+      return { ok: ok, choice: choice, check: chk, no: no, quota: q.succ };
+    }
+    function prioView(thr, key) {
+      var ok = [], chk = [], no = [];
+      students.forEach(function (s) {
+        if (!s.cats.prio) return;
+        var r = hard(s);
+        if (fields.indexOf(s.specCode) < 0) r.push('Специалността (' + (s.spec || '-') + ') не е в приоритетно направление ' + fields.join(' / '));
+        if (s.g != null && s.g < thr) r.push('Проверен успех ' + fmt(s.g, 3) + ' < ' + fmt(thr) + ' (Правила, разд. VII)');
+        if (r.length) { no.push({ s: s, why: r }); return; }
+        var c = check(s);
+        if (c.length) { chk.push({ s: s, why: c }); return; }
+        ok.push({ s: s, why: ['Специалност в приоритетно направление ' + s.specCode, 'Проверен успех ' + fmt(s.g, 3) + ' ≥ ' + fmt(thr) + ' (Правила, разд. VII)', 'Съчетава се с всяка друга стипендия (ПМС 90, чл. 4, ал. 7; Правила, разд. VII, т. 3)'].concat(orange(s)) });
+      });
+      rankList(ok.map(function (x) { return x.s; }), q.prio);
+      ok.sort(function (a, b) { return (b.s.g - a.s.g) || (a.s.ts - b.s.ts); });
+      ok.forEach(function (x) { x.s[key] = { st: 'ok', place: x.s._place, appr: x.s._appr, why: x.why }; });
+      chk.forEach(function (x) { x.s[key] = { st: 'check', why: x.why }; });
+      no.forEach(function (x) { x.s[key] = { st: 'no', why: x.why }; });
+      return { ok: ok, choice: [], check: chk, no: no, quota: q.prio, thr: thr };
+    }
+    var succ = succView();
+    var prio = prioView(T.prio, 'prio');
+    var prioAlt = prioView(T.prioAlt, 'prioAlt');
+
+    /* --- Ниски доходи: окончателно --- */
+    var li = { ok: [], choice: [], check: [], no: [], quota: q.li };
+    students.forEach(function (s) {
+      if (!s.cats.li) return;
+      if (s.li.st === 'no') { li.no.push({ s: s, why: s.li.why }); return; }
+      if (s.li.st === 'check') { li.check.push({ s: s, why: s.li.why }); return; }
+      if (s.succ && s.succ.st === 'ok') {
+        var w = s.li.why.concat(['Класиран(а) и по успех (място ' + s.succ.place + '). Двете не се съчетават (ПМС 90, чл. 4, ал. 7) - избира една. Избрано: по успех']);
+        li.choice.push({ s: s, why: w }); s.liFinal = 'choice'; return;
+      }
+      var w2 = s.li.why.slice();
+      if (s.succ && s.succ.st === 'choice' && (choices[s.email] === 'li')) w2.push('Избрано: ниски доходи (вместо по успех)');
+      li.ok.push({ s: s, why: w2.concat(orange(s)) }); s.liFinal = 'ok';
+    });
+    li.ok.sort(function (a, b) { return (a.s.income - b.s.income) || (b.s.g - a.s.g); });
+    li.ok.forEach(function (x, i) { x.s.liPlace = 1 + li.ok.filter(function (y) { return y.s.income < x.s.income; }).length; x.s.liAppr = q.li == null ? null : i < q.li; });
+
+    /* --- Значими постижения --- */
+    var ach = { ok: [], choice: [], check: [], no: [], quota: q.ach };
+    students.forEach(function (s) {
+      if (!s.cats.ach) return;
+      var r = hard(s);
+      if (s.g != null && s.g < T.ach) r.push('Проверен успех ' + fmt(s.g, 3) + ' < ' + fmt(T.ach) + ' (Правила, разд. V)');
+      if (r.length) { ach.no.push({ s: s, why: r }); s.ach = { st: 'no' }; return; }
+      var c = check(s);
+      if (c.length) { ach.check.push({ s: s, why: c }); s.ach = { st: 'check' }; return; }
+      ach.ok.push({ s: s, why: ['Проверен успех ' + fmt(s.g, 3) + ' ≥ ' + fmt(T.ach) + ' (Правила, разд. V)', 'Самото постижение не е оценено - комисията преглежда документите и презентацията', 'Съчетава се с по успех и приоритетни'].concat(orange(s)) });
+    });
+    ach.ok.sort(function (a, b) { return (b.s.g - a.s.g) || (a.s.ts - b.s.ts); });
+    ach.ok.forEach(function (x, i) { x.s.achPlace = 1 + ach.ok.filter(function (y) { return y.s.g > x.s.g; }).length; x.s.achAppr = q.ach == null ? null : i < q.ach; x.s.ach = { st: 'ok' }; });
+
+    /* --- По право: окончателно (с избор) --- */
+    function rightView(key) {
+      var v = { ok: [], choice: [], check: [], no: [] };
+      students.forEach(function (s) {
+        var o = s.right[key]; if (!o) return;
+        if (o.st !== 'ok') { v[o.st].push({ s: s, why: o.why }); return; }
+        if (key !== 'for' && choices[s.email] === 'succ' && s.succ && s.succ.st === 'ok') {
+          v.choice.push({ s: s, why: o.why.concat(['Избрано: по успех (място ' + s.succ.place + ') - не получава стипендия по право']) }); return;
+        }
+        v.ok.push({ s: s, why: o.why });
+      });
+      ['ok', 'choice', 'check', 'no'].forEach(function (b) { v[b].sort(function (a, c) { return (a.s.course - c.s.course) || ((c.s.g || 0) - (a.s.g || 0)) || a.s.name.localeCompare(c.s.name, 'bg'); }); });
+      return v;
+    }
+    var rFor = rightView('for'), rDis = rightView('dis'), rPar = rightView('par');
+
+    /* --- Избор на стипендия --- */
+    var choiceList = [];
+    students.forEach(function (s) {
+      if (s.choiceRight && s.succ && (s.succ.st === 'ok' || s.succ.st === 'choice')) {
+        var cur = choices[s.email] || 'right';
+        var warn = s.right.par && s.right.par.short ? 'Внимание: детето навършва 6 г. през семестъра - правото по право е само до края му, не 12 месеца. Стипендията по успех може да е по-изгодна.' : '';
+        choiceList.push({ s: s, type: 'right', options: [['right', 'по право'], ['succ', 'по успех']], cur: cur,
+          why: ['Има право по право (' + (s.right.dis && s.right.dis.st === 'ok' ? 'неравностойно положение' : 'майка/баща с дете до 6 г.') + ') - 12 месеца', 'Допуснат(а) и по успех - място ' + s.succ.place, 'Правилата позволяват по право + приоритетни, но не и по право + по успех → избира една', 'По подразбиране: по право (изплаща се 12 месеца, а по успех - 5)'].concat(warn ? [warn] : []), warn: warn });
+      } else if (s.li && s.li.st === 'ok' && s.succ && (s.succ.st === 'ok' || s.succ.st === 'choice')) {
+        choiceList.push({ s: s, type: 'li', options: [['succ', 'по успех'], ['li', 'ниски доходи']], cur: choices[s.email] || 'succ',
+          why: ['Допуснат(а) по успех - място ' + s.succ.place, 'Допуснат(а) и за ниски доходи (доход ' + fmt(s.income) + ' €)', 'ПМС 90, чл. 4, ал. 7: стипендиите по успех и по доход се получават по избор само една', 'По подразбиране: по успех - сменете, ако студентът заяви друго'] });
+      }
+    });
+
+    /* --- Какво получава всеки --- */
+    students.forEach(function (s) {
+      var got = [];
+      if (s.right['for'] && s.right['for'].st === 'ok') got.push('по право (чуждестранни)');
+      if (s.right.dis && s.right.dis.st === 'ok' && choices[s.email] !== 'succ') got.push('по право (неравностойно)');
+      if (s.right.par && s.right.par.st === 'ok' && choices[s.email] !== 'succ') got.push('по право (майки/бащи)');
+      if (s.succ && s.succ.st === 'ok' && s.succ.appr !== false) got.push('по успех');
+      if (s.prio && s.prio.st === 'ok' && s.prio.appr !== false) got.push('приоритетни');
+      if (s.liFinal === 'ok' && s.liAppr !== false) got.push('ниски доходи');
+      if (s.ach && s.ach.st === 'ok' && s.achAppr !== false) got.push('значими постижения');
+      s.got = got;
+    });
+
+    /* --- За проверка (извън класирането) --- */
+    var review = [];
+    students.forEach(function (s) {
+      var items = [];
+      [['succ', 'По успех'], ['prio', 'Приоритетни'], ['li', 'Ниски доходи'], ['ach', 'Значими постижения']].forEach(function (k) {
+        var o = k[0] === 'li' ? s.li : s[k[0]];
+        if (o && o.st === 'check') items.push(k[1] + ': ' + (o.why || []).join('; '));
+      });
+      ['for', 'dis', 'par'].forEach(function (k) { var o = s.right[k]; if (o && o.st === 'check') items.push('По право (' + CATNAME[k] + '): ' + o.why.join('; ')); });
+      if (items.length) review.push({ s: s, why: items });
+    });
+    students.forEach(function (s) {
+      s.flagRight = { 'for': s.dec.egn !== 'confirm' && s.right['for'] && s.right['for'].st === 'ok' && /ЕГН/.test(s.pidHint), par: s.dec.child !== 'confirm' && !!(s.right.par && s.right.par.short) };
+    });
+
+    return { succ: succ, prio: prio, prioAlt: prioAlt, li: li, ach: ach, rFor: rFor, rDis: rDis, rPar: rPar,
+      choices: choiceList, review: review, mwBgn: mwBgn, quotas: q, students: students };
+  }
+
+  return { DEFAULTS: DEFAULTS, ACTIONS: ACTIONS, CATNAME: CATNAME, load: load, evaluate: evaluate, fmt: fmt, dstr: dstr };
+})();
+if (typeof module !== 'undefined') module.exports = CORE;
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = CORE.fmt;
+const KEY = 'unibit-stipendii-params-v1';
+let P = clone(CORE.DEFAULTS);
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) P = merge(clone(CORE.DEFAULTS), s); } catch (e) {}
+let L = null, E = null, choices = {}, tab = 'sum', open = new Set(), query = '', fileName = '';
+const CK = 'unibit-stipendii-corr-v2';
+let corr = { ver: {}, dec: {} };
+try { const c = JSON.parse(localStorage.getItem(CK) || 'null'); if (c) { corr = { ver: c.ver || {}, dec: c.dec || {} }; choices = c.choices || {}; } } catch (e) {}
+function saveCorr() { try { localStorage.setItem(CK, JSON.stringify({ ver: corr.ver, dec: corr.dec, choices })); } catch (e) {} }
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function merge(a, b) { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k]) merge(a[k], b[k]); else a[k] = b[k]; } return a; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function getP(path) { return path.split('.').reduce((o, k) => o[k], P); }
+function setP(path, v) { const ks = path.split('.'), last = ks.pop(); ks.reduce((o, k) => o[k], P)[last] = v; }
+
+/* ---------- параметри ---------- */
+function bindParams() {
+  document.querySelectorAll('[data-p]').forEach(el => {
+    el.value = getP(el.dataset.p);
+    el.addEventListener('input', () => {
+      let v = el.value;
+      if (el.type === 'number' && !el.dataset.p.startsWith('quotas.')) { v = parseFloat(v); if (!isFinite(v)) return; }
+      setP(el.dataset.p, v); save(); recompute();
+    });
+  });
+  renderDict(); mwInfo();
+}
+function mwInfo() {}
+function renderDict() {
+  $('dict').innerHTML = P.dict.map((d, i) => `<tr><td><input type="text" value="${esc(d.k)}" data-di="${i}" aria-label="Ключова дума"></td><td style="width:42%"><select data-da="${i}" aria-label="Действие">${Object.entries(CORE.ACTIONS).map(([k, t]) => `<option value="${k}"${k === d.a ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></td><td><button type="button" class="link" data-dx="${i}" aria-label="Премахни">✕</button></td></tr>`).join('');
+}
+$('dict').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.di != null) P.dict[+t.dataset.di].k = t.value;
+  if (t.dataset.da != null) P.dict[+t.dataset.da].a = t.value;
+  save(); recompute();
+});
+$('dict').addEventListener('click', e => { const i = e.target.dataset.dx; if (i != null) { P.dict.splice(+i, 1); save(); renderDict(); recompute(); } });
+$('addDict').onclick = () => { P.dict.push({ k: '', a: 'check' }); renderDict(); };
+$('reset').onclick = () => { const q = P.quotas; P = clone(CORE.DEFAULTS); P.quotas = q; save(); bindParams(); recompute(); };
+
+/* ---------- файл ---------- */
+const drop = $('drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+$('file').addEventListener('change', e => { if (e.target.files[0]) readFile(e.target.files[0]); });
+function readFile(f) {
+  fileName = f.name;
+  $('val').innerHTML = '<div class="msg w">Прочитане на данните…</div>';
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      if (typeof XLSX === 'undefined') throw new Error('библиотеката за Excel не се зареди - проверете интернет връзката и презаредете страницата');
+      const wb = XLSX.read(new Uint8Array(r.result), { type: 'array', cellDates: true });
+      L = CORE.load(wb); open.clear();
+      if (L.students) L.students.forEach(s => { s.ver0 = s.ver; s.note0 = s.note; });
+    } catch (err) { L = { errors: ['Файлът не може да бъде прочетен: ' + err.message], warnings: [] }; }
+    showValidation(); recompute();
+  };
+  r.readAsArrayBuffer(f);
+}
+function showValidation() {
+  let h = '';
+  if (L.errors.length) {
+    h += '<div class="msg e"><b>Файлът не може да се обработи.</b> Поправете следното в Excel и го изберете отново:</div>' + L.errors.map(e => `<div class="msg e">• ${esc(e)}</div>`).join('');
+  } else {
+    const n = L.students.length, ver = L.students.filter(s => s.ver != null).length;
+    h += `<div class="msg o"><b>Файлът е прочетен:</b> ${esc(fileName)} - ${n} заявления (лист „${esc(L.fName)}“), проверен успех при ${ver} от тях (лист „${esc(L.wName)}“).</div>`;
+    if (L.warnings.length) h += `<details class="warn" open><summary>${L.warnings.length} ${L.warnings.length === 1 ? 'предупреждение: прочетете го' : 'предупреждения: прочетете ги'}, класирането е направено</summary>${L.warnings.map(w => `<div class="msg w">${esc(w)}</div>`).join('')}</details>`;
+    else h += '<div class="msg o">Проверката на входа не откри проблеми: всички листове и колони са на място, всеки студент има ред в работния лист, видовете стипендии са разпознати.</div>';
+  }
+  $('val').innerHTML = h;
+  $('dropT').textContent = L.errors.length ? 'Изберете поправения файл' : 'Зареден: ' + fileName + ': клик, за да смените';
+}
+
+/* ---------- модел на изгледите (за екрана и за Excel) ---------- */
+function stLabel(blk, s, o) {
+  if (blk === 'no') return ['недопуснат(а)', 'no'];
+  if (blk === 'check') return ['за проверка', 'chk'];
+  if (blk === 'choice') return ['с право на избор', 'ch'];
+  if (o && o.appr === false) return ['резерва', 'res'];
+  if (o && o.appr === true) return ['одобрен(а)', 'ok'];
+  return ['класиран(а)', 'ok'];
+}
+function rowCls(blk, s) {
+  if (blk === 'no') return 'no';
+  if (blk === 'check') return 'chk';
+  if (blk === 'choice') return 'ch';
+  if (s.act.orange) return 'flag';
+  return '';
+}
+const BL = { ok: 'Класирани', choice: 'С право на избор', check: 'За проверка (извън класирането)', no: 'Недопуснати' };
+function placeOf(s, key) { const o = s[key]; return o && o.place ? o.place : '-'; }
+function prioTxt(s, key) {
+  if (!s.cats.prio) return 'не е кандидатствал(а)';
+  const o = s[key]; if (!o) return '-';
+  if (o.st === 'ok') return 'място ' + o.place + (o.appr === true ? ', одобрен(а)' : o.appr === false ? ', резерва' : '');
+  if (o.st === 'check') return 'за проверка';
+  return 'не - ' + o.why.join('; ');
+}
+function succTxt(s) {
+  if (!s.cats.succ) return 'не е кандидатствал(а)';
+  const o = s.succ; if (!o) return '-';
+  if (o.st === 'ok') return 'място ' + o.place + (o.appr === true ? ', одобрен(а)' : o.appr === false ? ', резерва' : '');
+  if (o.st === 'choice') return 'при избор „по успех“: място ' + o.place;
+  if (o.st === 'check') return 'за проверка';
+  return 'не - ' + o.why.join('; ');
+}
+const COLS = {
+  base: [['№', 5, 'n'], ['Място', 7, 'n'], ['Име, презиме и фамилия', 30], ['Статус', 16], ['Курс', 6, 'n'], ['Специалност', 18], ['Проверен успех', 10, 'n'], ['Деклариран успех', 10, 'n']],
+};
+function baseCells(i, place, s, st) { return [i + 1, place, s.name, st, s.course == null ? '' : s.course, s.spec, s.g == null ? '-' : fmt(s.g, 3), s.decl == null ? '-' : fmt(s.decl)]; }
+
+function rankedModel(id, title, intro, v, key, extraCols, extraFn, order) {
+  const blocks = [];
+  (order || ['ok', 'choice', 'check', 'no']).forEach(b => {
+    const list = v[b] || [];
+    if (b === 'choice' && !list.length) return;
+    const rows = list.map((x, i) => {
+      const s = x.s, o = s[key];
+      const st = stLabel(b, s, b === 'ok' ? o : null);
+      const place = b === 'ok' ? (o && o.place) || (x.place || '-') : b === 'choice' ? (x.place || placeOf(s, key)) : '-';
+      return { s, cls: rowCls(b, s), badge: st[1], orange: b === 'ok' && s.act.orange, cells: baseCells(i, place, s, st[0]).concat(extraFn(s, x, b)), why: x.why };
+    });
+    let sub = '';
+    if (b === 'ok' && v.quota != null) { const a = list.length; sub = `одобрени ${Math.min(a, v.quota)} от ${v.quota} бройки · резерва ${Math.max(0, a - v.quota)} · свободни бройки ${Math.max(0, v.quota - a)}`; }
+    if (b === 'ok' && v.quota === null && (key === 'succ' || key === 'prio' || key === 'prioAlt')) sub = 'бройките не са въведени: всички са „класирани“, без разделение одобрени/резерва';
+    blocks.push({ label: BL[b] + ' - ' + list.length, sub, rows, kind: b });
+  });
+  return { id, title, intro, cols: COLS.base.concat(extraCols), blocks };
+}
+function rightModel(id, title, intro, v, extraCols, extraFn) {
+  const L2 = { ok: 'По право', choice: 'Избрали друга стипендия', check: 'За проверка (извън класирането)', no: 'Без право' };
+  const blocks = ['ok', 'choice', 'check', 'no'].map(b => {
+    const list = v[b]; if (!list.length && b === 'choice') return null;
+    const rows = list.map((x, i) => {
+      const s = x.s, lbl = b === 'ok' ? ['по право', 'ok'] : b === 'choice' ? ['избрал(а) по успех', 'ch'] : b === 'check' ? ['за проверка', 'chk'] : ['без право', 'no'];
+      const fl = b === 'ok' && (s.act.orange || (id === 'for' && s.flagRight.for) || (id === 'par' && s.flagRight.par));
+      return { s, orange: fl, cls: b === 'no' ? 'no' : b === 'check' ? 'chk' : b === 'choice' ? 'ch' : fl ? 'flag' : '', badge: lbl[1], cells: baseCells(i, '-', s, lbl[0]).concat(extraFn(s, x, b)), why: x.why };
+    });
+    return { label: L2[b] + ' - ' + list.length, rows, kind: b };
+  }).filter(Boolean);
+  return { id, title, intro, cols: COLS.base.concat(extraCols), blocks };
+}
+function gotTxt(s) { return s.got.length ? s.got.join(' + ') : 'нищо'; }
+
+function buildModels() {
+  const q = E.quotas, T = P.thr, M = [];
+  const nm = new Map();
+  [['По успех', E.succ], ['Приоритетни', E.prio], ['Ниски доходи', E.li], ['Значими постижения', E.ach], ['По право - чуждестранни', E.rFor], ['По право - неравностойно', E.rDis], ['По право - майки и бащи', E.rPar]].forEach(([n, v]) => v.no.forEach(x => {
+    const o = nm.get(x.s.email) || { s: x.s, cats: [], why: [] }; o.cats.push(n); o.why.push(n + ': ' + x.why.join('; ')); nm.set(x.s.email, o);
+  }));
+  E._nod = [...nm.values()].sort((a, b) => a.s.name.localeCompare(b.s.name, 'bg'));
+  M.push({ id: 'succ', short: 'По успех', count: E.succ.ok.length, model: rankedModel('succ', 'Стипендия по успех', [
+    `Правила, разд. IV. Право имат студентите в редовна форма, държавна поръчка, със среден успех от предходните два семестъра не по-нисък от ${fmt(T.succ)} (използва се „Успех след проверка“ на учебния отдел). Класират се по успех в низходящ ред до изчерпване на бройките${q.succ != null ? ' (' + q.succ + ')' : ''}. Изплаща се 5 месеца.`,
+    'Не участват: студентите в I курс, I семестър; в платено обучение; защитилите; чуждестранните по спогодба - те получават стипендия по право + приоритетни (ПМС 90, чл. 2, ал. 1).',
+    'Съчетава се с приоритетни и значими постижения. Не се съчетава с ниски доходи (ПМС 90, чл. 4, ал. 7), нито със стипендия по право за неравностойно положение или майки/бащи (Правилата не го допускат). Тези студенти са в блок „С право на избор“, докато не се отбележи избор в раздел „Избор на стипендия“.',
+    'Равен успех = равно място; при равен успех подредбата е по час на подаване на заявлението.'
+  ], E.succ, 'succ', [['Заявил(а) и', 26], ['Получава общо', 28]], s => [Object.keys(s.cats).filter(k => k !== 'succ').map(k => CORE.CATNAME[k]).join(', ') || '-', gotTxt(s)]) });
+  M.push({ id: 'prio', short: 'Приоритетни ≥ ' + fmt(T.prio), count: E.prio.ok.length, model: rankedModel('prio', `Приоритетни направления ≥ ${fmt(T.prio)}`, [
+    `Правила, разд. VII; ПМС 64/2016. Право имат студентите в специалност от приоритетно направление (${esc(P.prioFields)}) с успех не по-нисък от ${fmt(T.prio)} и всички положени изпити. Класират се по успех до изчерпване на бройките${q.prio != null ? ' (' + q.prio + ')' : ''}. Изплаща се 5 месеца.`,
+    `Прилаганият праг е ${fmt(T.prio)} (да се уточни); в текста на Правилата, разд. VII, т. 2 е записано 5.00 - вижте раздел „Приоритетни ≥ ${fmt(T.prioAlt)}“.`,
+    'Съчетава се с всяка друга стипендия: по успех, значими постижения и стипендиите по право (ПМС 90, чл. 4, ал. 7; Правила, разд. VII, т. 3). Плаща се от отделни средства (35%, ПМС 90, чл. 2, ал. 1).'
+  ], E.prio, 'prio', [['Получава общо', 30]], s => [gotTxt(s)]) });
+  M.push({ id: 'alt', short: 'Приоритетни ≥ ' + fmt(T.prioAlt), count: E.prioAlt.ok.length, model: rankedModel('alt', `Приоритетни направления ≥ ${fmt(T.prioAlt)} (само за сравнение)`, [
+    `Само за сравнение: същото класиране при праг ${fmt(T.prioAlt)}. Не е официалното класиране - то е в раздел „Приоритетни ≥ ${fmt(T.prio)}“.`,
+    (d => `Разлика: ${d} ${d === 1 ? 'студент влиза' : 'студенти влизат'} при ${fmt(T.prioAlt)}, но не и при ${fmt(T.prio)}.`)(E.prioAlt.ok.length - E.prio.ok.length)
+  ], E.prioAlt, 'prioAlt', [['При прилагания праг', 28]], s => [prioTxt(s, 'prio')]) });
+  M.push({ id: 'for', short: 'По право: чуждестранни', count: E.rFor.ok.length, model: rightModel('for', 'По право - чуждестранни студенти', [
+    'Правила, разд. VI. Право имат чуждестранните студенти, приети по междуправителствени спогодби или актове на Министерския съвет, граждани на Албания, Косово, Молдова, Северна Македония, Украйна и Сърбия. В I курс - без оглед на успеха; от II курс нагоре - успех не по-нисък от ' + fmt(T.foreign) + '. Изплаща се 12 месеца, без класиране.',
+    'Получават и стипендия за приоритетни направления, ако са допуснати (Правила, разд. VII, т. 3). Не участват в класирането по успех.',
+    'Гражданството не е във формуляра - колоната показва предположение по идентификатора (ЕМБГ/ЛНЧ/ЕГН), без самия номер. Да се потвърди по документите. Чуждестранен с ЕГН може да е приет като постоянно пребиваващ (т. 5) - тогава се третира като български студент.'
+  ], E.rFor, [['Гражданство (предположение)', 26], [`Приоритетни ${fmt(T.prio)}`, 22], [`Приоритетни ${fmt(T.prioAlt)} (сравн.)`, 22], ['Получава общо', 26]], s => [s.pidHint, prioTxt(s, 'prio'), prioTxt(s, 'prioAlt'), gotTxt(s)]) });
+  M.push({ id: 'dis', short: 'По право: неравностойно', count: E.rDis.ok.length, model: rightModel('dis', 'По право - студенти в неравностойно положение', [
+    'Правила, разд. I. Право имат: А) несемейни до 26 г. с двама починали родители; Б) несемейни до 26 г. с един починал родител и другия с трайни увреждания; В) студенти с трайни увреждания (50% и над); Г) несемейни до 26 г. с двама родители с трайни увреждания; Д) с мярка за закрила при навършване на пълнолетие. Изплаща се 12 месеца, вкл. в I курс, без праг на успех и без класиране.',
+    'Основанието е декларирано от студента - документите (смъртни актове, ТЕЛК) не се проверяват от приложението.',
+    'Съчетава се с приоритетни. По право и по успех не се съчетават - студентът избира една (раздел „Избор на стипендия“); по подразбиране - по право, защото се плаща 12 месеца, а по успех - 5.'
+  ], E.rDis, [['Основание (декларирано)', 30], ['По успех', 24], ['Приоритетни', 22], ['Получава общо', 24]], s => [s.basis || '-', succTxt(s), prioTxt(s, 'prio'), gotTxt(s)]) });
+  M.push({ id: 'par', short: 'По право: майки и бащи', count: E.rPar.ok.length, model: rightModel('par', 'По право - студенти майки и бащи с деца до 6 г.', [
+    'Правила, разд. II; ПМС 90, чл. 3. Право имат студентките майки с дете до 6 г. и студентите бащи, когато майката не е студентка, е починала или родителските права са на бащата. Изплаща се 12 месеца, вкл. в I курс, без праг на успех и без класиране.',
+    `Детето трябва да е под 6 г. към началото на семестъра (${CORE.dstr(new Date(P.semStart))}). Ако навършва 6 г. през семестъра, правото е само до края му (ПМС 90, чл. 3, ал. 5) - тогава стипендията по успех може да е по-изгодна.`,
+    'Съчетава се с приоритетни. По право и по успех не се съчетават - студентът избира една (раздел „Избор на стипендия“).'
+  ], E.rPar, [['Дете (декларирано)', 34], ['По успех', 24], ['Приоритетни', 22], ['Получава общо', 24]], s => [s.right.par ? s.right.par.child.replace('Дете: ', '') : '-', succTxt(s), prioTxt(s, 'prio'), gotTxt(s)]) });
+  const liModel = rankedModel('li', 'Социална стипендия - ниски доходи', [
+    `Правила, разд. III. Право имат студентите с брутен месечен доход на член от семейството за предходните 6 месеца не по-висок от МРЗ ${fmt(P.mwEur)} € и успех не по-нисък от ${fmt(T.li)}. Изплаща се 5 месеца.`,
+    'Правилата не определят критерий за подреждане - подредени са по доход, от най-ниския.',
+    'Не се съчетава със стипендия по успех (ПМС 90, чл. 4, ал. 7). Ако студентът е класиран и по успех, е в блок „С право на избор“ - изборът се отбелязва в раздел „Избор на стипендия“ (по подразбиране: по успех).'
+  ], E.li, 'liX', [['Доход на член (евро)', 12, 'n'], ['По успех', 26], ['Получава общо', 24]], s => [s.income == null ? '-' : fmt(s.income), succTxt(s), gotTxt(s)]);
+  liModel.blocks.forEach(b => { if (b.kind === 'ok') b.rows.forEach(r => { r.cells[1] = r.s.liPlace; if (r.s.liAppr === true) { r.cells[3] = 'одобрен(а)'; } else if (r.s.liAppr === false) { r.cells[3] = 'резерва'; r.badge = 'res'; } else r.cells[3] = 'допуснат(а)'; }); });
+  M.push({ id: 'li', short: 'Ниски доходи', count: E.li.ok.length, model: liModel });
+  const achModel = rankedModel('ach', 'Значими постижения в научноизследователска, спортна и художествено-творческа дейност', [
+    `Правила, разд. V; ПМС 90, чл. 8а. Право да кандидатстват имат студентите с успех не по-нисък от ${fmt(T.ach)}. Постижението трябва да е от изминалия семестър (или в процес на разработка) и да не е задължение по учебния план (курсова, дипломна работа). Изплаща се 5 месеца; до 5% от средствата.`,
+    'Приложението проверява само успеха. Самото постижение (документи и презентация) се оценява от комисията.',
+    'Съчетава се със стипендиите по успех и за приоритетни направления.'
+  ], E.ach, 'achX', [['По успех', 24], ['Приоритетни', 22], ['Получава общо', 30]], s => [succTxt(s), prioTxt(s, 'prio'), gotTxt(s)]);
+  achModel.blocks.forEach(b => { if (b.kind === 'ok') b.rows.forEach(r => { r.cells[1] = r.s.achPlace; r.cells[3] = r.s.achAppr === false ? 'резерва' : 'допуснат(а)'; }); });
+  M.push({ id: 'ach', short: 'Значими постижения', count: E.ach.ok.length, model: achModel });
+  M.push({ id: 'cho', short: 'Избор на стипендия', count: E.choices.filter(c => !choices[c.s.email]).length, warn: true, model: choiceModel() });
+  M.push({ id: 'rev', short: 'За проверка', count: E.review.length, warn: true, model: reviewModel() });
+  M.push({ id: 'nod', short: 'Недопуснати', count: E._nod.length, model: nodModel() });
+  M.push({ id: 'all', short: 'Всички студенти', count: E.students.length, model: allModel() });
+  return M;
+}
+function choiceModel() {
+  const rows = E.choices.map((c, i) => {
+    const s = c.s, pend = !choices[s.email], lbl = c.options.find(o => o[0] === c.cur)[1];
+    return { s, choice: c, pend, cls: 'ch', badge: 'ch', cells: [i + 1, '-', s.name, pend ? 'чака потвърждение' : 'избрано: ' + lbl, s.course, s.spec, s.g == null ? '-' : fmt(s.g, 3), s.decl == null ? '-' : fmt(s.decl), s.phone || '-', c.options.map(o => o[1]).join(' или '), lbl, c.warn || '-'], why: c.why.concat(pend ? ['Изборът не е потвърден - временно се прилага подразбиращото се: ' + lbl] : []) };
+  });
+  rows.sort((a, b) => (b.pend - a.pend) || a.s.name.localeCompare(b.s.name, 'bg')); rows.forEach((r, i) => r.cells[0] = i + 1);
+  const np = rows.filter(r => r.pend).length;
+  return { id: 'cho', title: 'Избор на стипендия', intro: [
+    'Съдържа студентите, които отговарят на условията за две стипендии, които не могат да се получават едновременно. Студентът трябва да заяви коя избира. Отбележете избора му в колоната „Избрана стипендия“ и класирането във всички раздели се преизчислява веднага.',
+    'Докато изборът не е потвърден, временно се прилага подразбиращото се (по успех - при успех или ниски доходи; по право - при по право или по успех), а студентът е в блок „Чакат потвърждение“.',
+    'По успех или ниски доходи: ПМС 90, чл. 4, ал. 7 - „по свой избор само една от тях“.',
+    'По право (неравностойно положение, майки/бащи) или по успех: Правилата разрешават по право + приоритетни, но не и по право + по успех. Изключение: ако детето навършва 6 г. през семестъра, правото по право е само до края му - вижте предупреждението.',
+    'Комбинации без избор (получават и двете): по успех + приоритетни; по право + приоритетни; значими постижения + по успех / приоритетни.'
+  ], cols: COLS.base.concat([['Телефон', 14], ['Между', 24], ['Избрана стипендия', 22], ['Внимание', 30]]),
+  blocks: [{ label: 'Чакат потвърждение - ' + np, rows: rows.filter(r => r.pend), kind: 'choice' }, { label: 'Потвърден избор - ' + (rows.length - np), rows: rows.filter(r => !r.pend), kind: 'choice' }] };
+}
+function reviewModel() {
+  const rows = E.review.slice().sort((a, b) => a.s.name.localeCompare(b.s.name, 'bg')).map((x, i) => {
+    const s = x.s;
+    return { s, cls: 'chk', badge: 'chk', cells: [i + 1, '-', s.name, 'за проверка', s.course, s.spec, s.g == null ? '-' : fmt(s.g, 3), s.decl == null ? '-' : fmt(s.decl), s.phone || '-', gotTxt(s)], why: x.why };
+  });
+  return { id: 'rev', title: 'За проверка (извън класирането)', intro: [
+    'Студентите, които не са класирани в някоя категория, защото липсват данни: няма проверен успех, липсва оценка или документ (по бележка на учебния отдел), не е посочено основание или дата на раждане на детето.',
+    'След като учебният отдел допълни данните, заредете файла отново - ако всичко е наред, студентът влиза автоматично в класирането на мястото, което му се полага.',
+    'Класираните с бележка (жълто) не са тук - те са в класирането на съответния раздел и имат място.'
+  ], cols: COLS.base.concat([['Телефон', 14], ['Получава сега', 28]]), blocks: [{ label: 'За проверка - ' + rows.length, rows, kind: 'check' }] };
+}
+function nodModel() {
+  const rows = E._nod.map((x, i) => ({ s: x.s, cls: 'no', badge: 'no', cells: [i + 1, '-', x.s.name, 'недопуснат(а)', x.s.course, x.s.spec, x.s.g == null ? '-' : fmt(x.s.g, 3), x.s.decl == null ? '-' : fmt(x.s.decl), x.cats.join(', '), gotTxt(x.s)], why: x.why }));
+  return { id: 'nod', title: 'Недопуснати - всички на едно място', intro: [
+    'Всеки студент, който не отговаря на условията поне за една от стипендиите, за които е кандидатствал, с причините по категории. Един студент е тук веднъж, дори да е недопуснат в няколко категории.',
+    'Колоната „Получава сега“ показва дали студентът все пак получава друга стипендия. Сравнението при праг ' + fmt(P.thr.prioAlt) + ' не се отчита.'
+  ], cols: COLS.base.concat([['Недопуснат(а) за', 30], ['Получава сега', 28]]), blocks: [{ label: 'Недопуснати - ' + rows.length, rows, kind: 'no' }] };
+}
+function allModel() {
+  const rows = E.students.slice().sort((a, b) => a.name.localeCompare(b.name, 'bg')).map((s, i) => {
+    const why = [];
+    if (s.cats.succ) why.push('По успех: ' + succTxt(s));
+    if (s.cats.prio) why.push('Приоритетни: ' + prioTxt(s, 'prio'));
+    ['for', 'dis', 'par'].forEach(k => { const o = s.right[k]; if (o) why.push('По право (' + CORE.CATNAME[k] + '): ' + (o.st === 'ok' ? 'да' : o.st === 'check' ? 'за проверка' : 'не') + ' - ' + o.why[0]); });
+    if (s.cats.li) why.push('Ниски доходи: ' + (s.liFinal === 'ok' ? 'допуснат(а)' : s.liFinal === 'choice' ? 'избрано: по успех' : s.li.st === 'check' ? 'за проверка' : 'не - ' + s.li.why.join('; ')));
+    if (s.cats.ach) why.push('Значими постижения: ' + (s.ach.st === 'ok' ? 'допуснат(а)' : s.ach.st === 'check' ? 'за проверка' : 'не'));
+    const cls = !s.got.length ? 'no' : s.act.orange ? 'flag' : '';
+    return { s, cls, badge: s.got.length ? 'ok' : 'no', cells: [i + 1, '-', s.name, s.got.length ? 'получава' : 'не получава', s.course, s.spec, s.g == null ? '-' : fmt(s.g, 3), s.decl == null ? '-' : fmt(s.decl), Object.keys(s.cats).map(k => CORE.CATNAME[k]).join(', '), gotTxt(s)], why };
+  });
+  return { id: 'all', title: 'Всички студенти - кой какво получава', intro: [
+    'Всяко заявление с видовете стипендии, за които е кандидатствал студентът, и какво получава след прилагане на правилата, бройките и изборите. Резервите не се броят като получени.'
+  ], cols: COLS.base.concat([['Кандидатствал(а) за', 34], ['Получава', 34]]), blocks: [{ label: 'Всички заявления - ' + rows.length, rows, kind: 'all' }] };
+}
+
+/* ---------- рендериране ---------- */
+let MODELS = [];
+function recompute() {
+  mwInfo();
+  if (L && !L.errors.length) { applyCorr(); E = CORE.evaluate(L.students, P, choices); MODELS = buildModels(); } else { E = null; MODELS = []; }
+  corrPanel();
+  steps(); renderTabs(); renderView();
+  $('exp').disabled = !E;
+}
+function steps() {
+  const s1 = !!E, s2 = s1 && E.quotas.succ != null && E.quotas.prio != null;
+  const st = { 1: s1 ? 'done' : 'cur', 2: s2 ? 'done' : s1 ? 'cur' : '', 3: s2 ? 'cur' : '', 4: '' };
+  document.querySelectorAll('.step').forEach(el => { el.className = 'step ' + (st[el.dataset.s] || ''); });
+}
+function renderTabs() {
+  const t = [['sum', 'Обобщение', null]].concat(MODELS.map(m => [m.id, m.short, m.count, m.warn])).concat([['how', 'Как работи', null]]);
+  if (!t.some(x => x[0] === tab)) tab = 'sum';
+  $('tabs').innerHTML = t.map(([id, name, c, w]) => `<button type="button" class="tab${w && c ? ' warn' : ''}" role="tab" aria-selected="${id === tab}" data-tab="${id}">${esc(name)}${c != null ? `<span class="c">${c}</span>` : ''}</button>`).join('');
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; renderTabs(); renderView(); } });
+$('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderView(); });
+
+function renderView() {
+  const v = $('view');
+  if (tab === 'how') { v.innerHTML = HOW(); return; }
+  if (!E) { v.innerHTML = tab === 'sum' ? `<div class="empty">Изберете файл в стъпка 1, за да видите класирането. Междувременно в раздел „Как работи“ са обяснени правилата.</div>` : ''; return; }
+  if (tab === 'sum') { v.innerHTML = SUM(); return; }
+  const m = MODELS.find(x => x.id === tab).model;
+  v.innerHTML = `<div class="info">${m.intro.map(p => `<p style="margin:0 0 6px">${esc(p)}</p>`).join('')}</div>` + m.blocks.map(b => blockHtml(m, b)).join('');
+}
+function match(r) { return !query || r.s.name.toLowerCase().includes(query) || String(r.s.fn).toLowerCase().includes(query); }
+function blockHtml(m, b) {
+  const rows = b.rows.filter(match);
+  let h = `<div class="blk">${esc(b.label)}${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</div>`;
+  if (!rows.length) return h + `<div class="empty">${query ? 'Няма съвпадения с търсенето.' : 'Няма студенти в този блок.'}</div>`;
+  const ctls = rows.map(r => ['cho', 'all', 'nod', 'alt'].includes(m.id) ? null : ctlFor(r.s, m.id, b.kind));
+  const hasCtl = ctls.some(Boolean);
+  h += `<div class="scroll"><table class="t"><thead><tr>${m.cols.map(c => `<th>${esc(c[0])}</th>`).join('')}${hasCtl ? '<th>Бележка / причина</th><th>Корекция</th>' : ''}<th></th></tr></thead><tbody>`;
+  rows.forEach((r, ri) => {
+    const key = m.id + ':' + r.s.row + ':' + b.kind;
+    h += `<tr class="${r.cls}">` + r.cells.map((c, i) => {
+      if (i === 3) return `<td><span class="b ${r.badge}">${esc(c)}</span>${r.orange ? ' <span class="b flag">с бележка</span>' : ''}</td>`;
+      if (m.id === 'cho' && i === 10) return `<td><select data-choose="${esc(r.s.email)}" aria-label="Избрана стипендия за ${esc(r.s.name)}"><option value=""${r.pend ? ' selected' : ''}>- чака потвърждение -</option>${r.choice.options.map(o => `<option value="${o[0]}"${!r.pend && o[0] === r.choice.cur ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></td>`;
+      return `<td class="${m.cols[i] && m.cols[i][2] === 'n' ? 'n' : ''}">${esc(c)}</td>`;
+    }).join('') + (hasCtl ? `<td style="min-width:220px;max-width:360px">${ctls[ri] ? esc(reasonFor(r.s, ctls[ri], r, m.id)) : ''}</td><td style="min-width:200px">${ctls[ri] ? ctlHtml(r.s, ctls[ri]) : ''}</td>` : '') + `<td><button type="button" class="link" data-why="${esc(key)}" aria-expanded="${open.has(key)}">${open.has(key) ? 'Скрий' : 'Защо?'}</button></td></tr>`;
+    if (open.has(key)) h += `<tr class="why"><td colspan="${m.cols.length + 1 + (hasCtl ? 2 : 0)}"><ol>${r.why.map(w => `<li>${esc(w)}</li>`).join('')}</ol>${r.s.note ? `<p><b>Бележка на учебния отдел:</b> ${esc(r.s.note)}</p>` : ''}${r.s.corrTxt ? `<p><b>Корекция:</b> ${esc(r.s.corrTxt)}</p>` : ''}${!r.s.final ? '<p><b>Неокончателно заявление</b> - студентът е отбелязал, че ще прави промени.</p>' : ''}<p>Ред във формуляра: ${r.s.row} · Фак. №: ${esc(r.s.fn)} · ОКС: ${esc(r.s.oks)}</p></td></tr>`;
+  });
+  return h + '</tbody></table></div>';
+}
+$('view').addEventListener('click', e => {
+  const b = e.target.closest('[data-why]'); if (!b) return;
+  const k = b.dataset.why; open.has(k) ? open.delete(k) : open.add(k); renderView();
+});
+$('view').addEventListener('change', e => {
+  const s = e.target.closest('[data-choose]'); if (!s) return;
+  if (s.value) choices[s.dataset.choose] = s.value; else delete choices[s.dataset.choose]; saveCorr(); recompute();
+});
+
+function SUM() {
+  const q = E.quotas, nGot = E.students.filter(s => s.got.length).length;
+  const k = (t, v, sub, a) => `<div class="kpi${a ? ' alert' : ''}"><small>${esc(t)}</small><strong>${esc(v)}</strong><em>${esc(sub)}</em></div>`;
+  const sOk = E.succ.ok.length, pOk = E.prio.ok.length;
+  const r = (name, v, quota, extra) => { const a = v.ok.length; return `<tr><td>${esc(name)}</td><td class="n">${quota == null ? '-' : quota}</td><td class="n">${a + v.choice.length + v.check.length + v.no.length}</td><td class="n">${quota == null ? a : Math.min(a, quota)}</td><td class="n">${quota == null ? '-' : Math.max(0, a - quota)}</td><td class="n">${quota == null ? '-' : Math.max(0, quota - a)}</td><td class="n">${v.choice.length}</td><td class="n">${v.check.length}</td><td class="n">${v.no.length}</td><td>${esc(extra || '')}</td></tr>`; };
+  const views = [E.succ, E.prio, E.rFor, E.rDis, E.rPar, E.li, E.ach];
+  const uniq = b => { const st = new Set(); views.forEach(v => v[b].forEach(x => st.add(x.s.row))); return st.size; };
+  const missingQ = q.succ == null || q.prio == null;
+  const head = '<thead><tr><th>Стипендия</th><th>Бройки</th><th>Кандидати</th><th>Одобрени / с право</th><th>Резерва</th><th>Свободни</th><th>Избор</th><th>За проверка</th><th>Недопуснати</th><th>Бележка</th></tr></thead>';
+  return (missingQ ? `<div class="msg w"><b>Въведете бройките</b> по успех и за приоритетни в стъпка 2 - без тях класираните не се делят на одобрени и резерва.</div>` : '') +
+  `<div class="kpis">${k('Заявления', E.students.length, 'от формуляра')}${k('Получават поне една', nGot, 'след правилата и изборите')}${k('По успех', q.succ == null ? sOk : Math.min(sOk, q.succ) + ' / ' + q.succ, q.succ == null ? 'класирани' : 'одобрени / бройки', q.succ == null)}${k('Приоритетни', q.prio == null ? pOk : Math.min(pOk, q.prio) + ' / ' + q.prio, q.prio == null ? 'класирани' : 'одобрени / бройки', q.prio == null)}${k('По право', E.rFor.ok.length + E.rDis.ok.length + E.rPar.ok.length, 'без класиране')}${(n => k('Избор на стипендия', n, 'чакат потвърждение (от ' + E.choices.length + ')', n > 0))(E.choices.filter(c => !choices[c.s.email]).length)}${k('За проверка', E.review.length, 'извън класирането', E.review.length > 0)}${k('Недопуснати', uniq('no'), 'различни студенти')}</div>` +
+  `<div class="info">Колоните: <b>Кандидати</b> - заявили тази стипендия; <b>Одобрени / с право</b> - получават; <b>Резерва</b> - класирани над бройките; <b>Свободни</b> - неизползвани бройки; <b>Избор</b> - имат право, но трябва да изберат между две несъвместими стипендии; <b>За проверка</b> - извън класирането, докато не се уточнят данните; <b>Недопуснати</b> - не отговарят на условията (причината е в „Защо?“). Един студент може да е в няколко категории - затова последният ред брои различните студенти.</div>` +
+  `<div class="scroll"><table class="t">${head}<tbody>` +
+  r('По успех', E.succ, q.succ, '') + r('Приоритетни ≥ ' + fmt(P.thr.prio), E.prio, q.prio, 'съвместима с всички') +
+  r('По право - чуждестранни', E.rFor, null, E.rFor.ok.filter(x => x.s.prio && x.s.prio.st === 'ok').length + ' + приоритетни') +
+  r('По право - неравностойно', E.rDis, null, E.rDis.ok.filter(x => x.s.prio && x.s.prio.st === 'ok').length + ' + приоритетни') +
+  r('По право - майки и бащи', E.rPar, null, E.rPar.ok.filter(x => x.s.prio && x.s.prio.st === 'ok').length + ' + приоритетни') +
+  r('Ниски доходи', E.li, q.li, '') + r('Значими постижения', E.ach, q.ach, '') +
+  `<tr><td><b>Общо (различни студенти)</b></td><td></td><td class="n"><b>${E.students.length}</b></td><td class="n"><b>${nGot}</b></td><td></td><td></td><td class="n"><b>${E.choices.length}</b></td><td class="n"><b>${E.review.length}</b></td><td class="n"><b>${uniq('no')}</b></td><td>получават поне една стипендия</td></tr>` +
+  '</tbody></table></div>' +
+  `<div class="blk">Само за сравнение (не влиза в общия ред)</div><div class="scroll"><table class="t">${head}<tbody>` + r('Приоритетни ≥ ' + fmt(P.thr.prioAlt), E.prioAlt, q.prio, 'по текста на Правилата') + '</tbody></table></div>';
+}
+function HOW() {
+  return `<div class="doc">
+<div class="info">Тази страница обяснява на обикновен език какво прави приложението и по какви правила. Основание: <b>Правила за кандидатстване и класиране за стипендии, зимен семестър 2026/2027</b> (УниБИТ) и <b>ПМС № 90/2000</b> с последващите изменения. Където Правилата мълчат, се прилага ПМС 90.</div>
+<h3>Как се работи</h3>
+<ol><li>Учебният отдел проверява заявленията и попълва в „Работен лист“ <b>Успех след проверка</b> и коментари.</li><li>Отговорникът по стипендии зарежда файла тук (стъпка 1) и въвежда <b>бройките</b> (стъпка 2).</li><li>Преглежда разделите. Задължително: <b>Избор на стипендия</b> (да се потвърди със студентите) и <b>За проверка</b> (да се изясни с учебния отдел).</li><li>Нанася корекциите направо в разделите след уточняване с учебния отдел: в колона „Корекция“ въвежда проверен успех и избира за бележката „остава“, „потвърждавам бележката (отпада)“ или „отхвърлям бележката (допуснат(а))“; в „Избор на стипендия“ отбелязва избора на студента. Класирането се актуализира веднага.</li><li>Сваля Excel файла с класирането за протокола на комисията; в него има и лист „Корекции“.</li></ol><p>Корекциите и изборите се пазят в този браузър (само имейл и корекция), докато не бъдат изчистени с „Изчисти всички корекции“. На друг компютър не се виждат - записът за протокола е Excel файлът.</p>
+<h3>Видовете стипендии</h3>
+<div class="scroll"><table class="t"><thead><tr><th>Стипендия</th><th>Кой има право</th><th>Успех</th><th>Класиране</th><th>Месеци</th><th>Основание</th></tr></thead><tbody>
+<tr><td>По право - неравностойно положение</td><td>сираци и полусираци до 26 г., с трайни увреждания (50%+), с родители с увреждания, с мярка за закрила</td><td>без праг</td><td>без - всеки с право получава</td><td class="n">12</td><td>Правила, разд. I</td></tr>
+<tr><td>По право - майки и бащи</td><td>майки (бащи) с дете до 6 г.</td><td>без праг</td><td>без</td><td class="n">12*</td><td>Правила, разд. II; ПМС 90, чл. 3</td></tr>
+<tr><td>По право - чуждестранни</td><td>по спогодба/акт на МС; Албания, Косово, Молдова, Сев. Македония, Украйна, Сърбия</td><td>I курс без праг; II+ ≥ ${fmt(P.thr.foreign)}</td><td>без</td><td class="n">12</td><td>Правила, разд. VI</td></tr>
+<tr><td>По успех</td><td>редовно, държавна поръчка</td><td>≥ ${fmt(P.thr.succ)}</td><td>по успех до бройките</td><td class="n">5</td><td>Правила, разд. IV</td></tr>
+<tr><td>Приоритетни направления</td><td>специалност в ${esc(P.prioFields)}; всички изпити положени</td><td>≥ ${fmt(P.thr.prio)} (в текста 5.00)</td><td>по успех до бройките</td><td class="n">5</td><td>Правила, разд. VII; ПМС 64/2016</td></tr>
+<tr><td>Ниски доходи</td><td>доход на член ≤ МРЗ ${fmt(P.mwEur)} €</td><td>≥ ${fmt(P.thr.li)}</td><td>не е определено - по доход</td><td class="n">5</td><td>Правила, разд. III</td></tr>
+<tr><td>Значими постижения</td><td>постижение от изминалия семестър, извън учебния план</td><td>≥ ${fmt(P.thr.ach)}</td><td>оценка от комисията</td><td class="n">5</td><td>Правила, разд. V; ПМС 90, чл. 8а</td></tr>
+</tbody></table></div>
+<p>* Ако детето навършва 6 г. през семестъра - само до края на този семестър (ПМС 90, чл. 3, ал. 5).</p>
+<p><b>Никой не получава стипендия</b> в I семестър на I курс (с изключение на стипендиите по право), в платено обучение, при прекъсване/повтаряне (с изключенията в Правилата) или с неположени изпити.</p>
+<h3>Кое с кое се съчетава</h3>
+<p>Таблицата показва какво става, когато студентът отговаря на условията за две стипендии и е класиран в рамките на бройките и за двете.</p>
+<div class="scroll"><table class="t"><thead><tr><th>Комбинация</th><th>Може ли едновременно</th><th>Основание</th></tr></thead><tbody>
+<tr><td>По успех + приоритетни</td><td>да, и двете</td><td>ПМС 90, чл. 4, ал. 7</td></tr>
+<tr><td>По право + приоритетни</td><td>да, и двете</td><td>Правила, разд. VII, т. 3</td></tr>
+<tr><td>Значими постижения + по успех / приоритетни</td><td>да, всички</td><td>уточнено с учебния отдел</td></tr>
+<tr><td>По успех + ниски доходи</td><td>не, една по избор (по подразбиране: по успех)</td><td>ПМС 90, чл. 4, ал. 7</td></tr>
+<tr><td>По право (неравностойно, майки/бащи) + по успех</td><td>не, една по избор (по подразбиране: по право)</td><td>Правилата допускат само по право + приоритетни</td></tr>
+<tr><td>Чуждестранни по спогодба</td><td>по право + приоритетни; по успех не участват, дори да са кандидатствали</td><td>ПМС 90, чл. 2, ал. 1</td></tr>
+</tbody></table></div>
+<h3>Как се определя мястото</h3>
+<p>Класира се по „Успех след проверка“ от „Работен лист“, не по декларирания успех. Място = 1 + броят студенти с по-висок успех; равен успех дава равно място. Първите до бройката са „одобрени“, следващите - „резерва“. Студент без проверен успех не се класира, а отива в „За проверка (извън класирането)“.</p>
+<h3>Цветовете</h3>
+<ul><li><span class="b no">червено</span> - недопуснат(а) / без право; причината е в „Защо?“.</li><li><span class="b chk">оранжево</span> - за проверка (извън класирането): липсват данни; след уточняване влиза в класирането.</li><li><span class="b flag">жълто</span> - класиран(а) с бележка: има място в класирането, но нещо трябва да се потвърди (бележка на учебния отдел, гражданство, дете навършва 6 г.).</li><li><span class="b ch">синьо</span> - с право на избор между две несъвместими стипендии.</li></ul><p>Одобрените и резервите са без цвят.</p>
+<p>Неокончателните заявления не се оцветяват и се класират нормално; в „Защо?“ е отбелязано, че заявлението е неокончателно.</p>
+<h3>Какво приложението НЕ проверява</h3>
+<ul><li>приложените документи: студентски книжки, ТЕЛК, смъртни актове, актове за раждане, документи за доходи, банкови удостоверения;</li><li>гражданството и основанието за прием на чуждестранните (показва само предположение по идентификатора);</li><li>възрастта до 26 г. при основания А, Б и Г;</li><li>самите постижения;</li><li>дали преместените студенти повтарят година поради преместването.</li></ul>
+<h3>Речник</h3>
+<ul><li><b>ОКС</b> - образователно-квалификационна степен (бакалавър, магистър).</li><li><b>Приоритетни направления</b> - професионални направления по ПМС 64/2016; в УниБИТ: 2.2 и 4.6.</li><li><b>т. 4 / т. 5</b> (ПМС 90, чл. 1, ал. 1) - т. 4: чужденци, приети по спогодби или актове на МС; т. 5: чужденци, постоянно пребиваващи в България - третират се като българските студенти.</li><li><b>МРЗ</b> - минималната работна заплата; таван за ниските доходи.</li><li><b>ТЕЛК</b> - решение за степен на трайно намалена работоспособност.</li><li><b>Успех след проверка</b> - средният успех, изчислен от учебния отдел по оценките в книжката.</li></ul>
+<h3>Източници</h3>
+<ul><li><a href="https://drive.google.com/file/d/1o5in8c8_hVbKyVI3EKqKQvLZinlGFYMc/view">Правила за кандидатстване и класиране, зимен семестър 2026/2027 (УниБИТ)</a></li><li><a href="https://www.mon.bg/nfs/2023/11/pms90-2000-stipendii-student_izm_10112023.pdf">ПМС № 90/2000 (МОН)</a></li></ul>
+</div>`;
+}
+
+
+/* ---------- корекции ---------- */
+const DECS = {
+  note: [['', 'остава'], ['confirm', 'потвърждавам бележката (отпада)'], ['reject', 'отхвърлям бележката (допуснат(а))']],
+  egn: [['', 'остава за уточнение'], ['confirm', 'приет(а) по спогодба (остава)'], ['reject', 'постоянно пребиваващ(а) (отпада от по право)']],
+  child: [['', 'остава'], ['confirm', 'потвърждавам (право до края на семестъра)'], ['reject', 'отпада от по право']]
+};
+const DECT = {
+  note: { confirm: 'бележката е потвърдена - отпада', reject: 'бележката е отхвърлена - допуснат(а)' },
+  egn: { confirm: 'приет(а) по спогодба - остава по право', reject: 'постоянно пребиваващ(а) - отпада от по право' },
+  child: { confirm: 'правото по право е потвърдено до края на семестъра', reject: 'отпада от по право' }
+};
+const DECW = { note: 'бележката на учебния отдел', egn: 'основанието за прием (чуждестранен с ЕГН)', child: 'правото по право (детето навършва 6 г.)' };
+function applyCorr() {
+  L.students.forEach(s => {
+    const k = s.email, t = [];
+    s.ver = corr.ver[k] != null ? corr.ver[k] : s.ver0;
+    s.note = s.note0;
+    s.dec = { note: corr.dec['note:' + k], egn: corr.dec['egn:' + k], child: corr.dec['child:' + k] };
+    if (corr.ver[k] != null) t.push('проверен успех ' + (s.ver0 == null ? 'няма' : fmt(s.ver0, 3)) + ' → ' + fmt(corr.ver[k], 3) + (s.ver0 != null && Math.abs(s.ver0 - corr.ver[k]) > 0.0005 ? ' (във файла е ' + fmt(s.ver0, 3) + ')' : ''));
+    ['note', 'egn', 'child'].forEach(x => { if (s.dec[x]) t.push(DECT[x][s.dec[x]]); });
+    s.corrTxt = t.join('; ');
+  });
+}
+function corrList() {
+  if (!E) return [];
+  const out = E.students.filter(s => s.corrTxt).map(s => ({ s, txt: s.corrTxt }));
+  E.choices.filter(c => choices[c.s.email]).forEach(c => out.push({ s: c.s, txt: 'избрана стипендия: ' + c.options.find(o => o[0] === c.cur)[1], choice: true }));
+  return out;
+}
+function corrPanel() {
+  const l = corrList(), b = $('corrBtn');
+  b.disabled = !E; b.textContent = 'Нанесени корекции (' + l.length + ')';
+  $('corrClear').classList.toggle('hide', !l.length);
+  const p = $('corrList');
+  if (p.classList.contains('hide')) return;
+  p.innerHTML = l.length ? '<div class="scroll"><table class="t"><thead><tr><th>Студент</th><th>Корекция</th><th></th></tr></thead><tbody>' + l.map(x => `<tr><td>${esc(x.s.name)}</td><td>${esc(x.txt)}</td><td><button type="button" class="link" data-undo="${esc(x.s.email)}" data-uc="${x.choice ? 1 : 0}">отмени</button></td></tr>`).join('') + '</tbody></table></div>' : '<div class="empty">Няма нанесени корекции.</div>';
+}
+$('corrBtn').addEventListener('click', () => { $('corrList').classList.toggle('hide'); corrPanel(); });
+$('corrList').addEventListener('click', e => {
+  const b = e.target.closest('[data-undo]'); if (!b) return;
+  const k = b.dataset.undo;
+  if (b.dataset.uc === '1') delete choices[k];
+  else { delete corr.ver[k]; ['note', 'egn', 'child'].forEach(x => delete corr.dec[x + ':' + k]); }
+  saveCorr(); recompute();
+});
+$('corrClear').addEventListener('click', () => { corr = { ver: {}, dec: {} }; choices = {}; saveCorr(); recompute(); });
+function ctlFor(s, tabId, blk) {
+  const e = s.email;
+  let kind = null;
+  if (tabId === 'for' && (s.flagRight.for || corr.dec['egn:' + e])) kind = 'egn';
+  else if (tabId === 'par' && (s.flagRight.par || corr.dec['child:' + e])) kind = 'child';
+  else if ((s.act.orange || s.act.check || corr.dec['note:' + e]) && s.note0) kind = 'note';
+  if (blk === 'no' && !(kind && corr.dec[kind + ':' + e])) kind = null;
+  const grade = blk === 'check' || tabId === 'rev' || corr.ver[e] != null;
+  return kind || grade ? { kind, grade } : null;
+}
+function reasonFor(s, c, r, tabId) {
+  if (tabId === 'rev') return r.why.join('; ');
+  const out = [];
+  if (c.kind === 'egn') out.push('Чуждестранен с ЕГН (' + s.pidHint + ') - да се потвърди основанието за прием: по спогодба (т. 4) или постоянно пребиваващ (т. 5)');
+  else if (c.kind === 'child') out.push((s.right.par ? s.right.par.child.replace('Дете: ', 'Дете: ') : '') + ' - правото по право е само до края на семестъра');
+  else if (c.kind === 'note') out.push('Бележка на учебния отдел: „' + (s.note0 || '') + '“');
+  if (c.grade && s.ver0 == null) out.push('Няма проверен успех във файла');
+  return out.join('; ');
+}
+function ctlHtml(s, c) {
+  let h = '';
+  if (c.grade) h += `<label style="display:block;font-size:12.5px">Проверен успех<input type="text" inputmode="decimal" data-ver="${esc(s.email)}" value="${corr.ver[s.email] != null ? corr.ver[s.email] : ''}" placeholder="${s.ver0 != null ? fmt(s.ver0, 3) : 'въведете'}" style="margin-top:2px"></label>`;
+  if (c.kind) {
+    const v = corr.dec[c.kind + ':' + s.email] || '';
+    h += `<label style="display:block;font-size:12.5px;margin-top:4px">${c.kind === 'egn' ? 'Основание за прием' : c.kind === 'child' ? 'Право по право' : 'Бележка'}<select data-dec="${c.kind}:${esc(s.email)}" style="margin-top:2px">${DECS[c.kind].map(o => `<option value="${o[0]}"${o[0] === v ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>`;
+    if (v === 'reject' && s.ver == null && c.kind === 'note') h += '<small style="color:var(--or)">въведете проверения успех</small>';
+  }
+  return h;
+}
+$('view').addEventListener('change', e => {
+  const d = e.target.closest('[data-dec]'), g = e.target.closest('[data-ver]');
+  if (d) { if (d.value) corr.dec[d.dataset.dec] = d.value; else delete corr.dec[d.dataset.dec]; saveCorr(); recompute(); }
+  if (g) { const x = parseFloat(String(g.value).replace(',', '.')); if (g.value === '') delete corr.ver[g.dataset.ver]; else if (isFinite(x) && x >= 2 && x <= 6) corr.ver[g.dataset.ver] = Math.round(x * 1000) / 1000; else { g.setCustomValidity('Успехът трябва да е между 2.00 и 6.00'); g.reportValidity(); g.addEventListener('input', () => g.setCustomValidity(''), { once: true }); return; } saveCorr(); recompute(); }
+});
+async function saveFile(buf, fn, msgEl) {
+  let dl = null;
+  try { if (window.claude && claude.use) dl = await claude.use('downloads'); } catch (e) {}
+  if (dl) { await dl.save({ filename: fn, data: new Blob([buf]) }); msgEl.textContent = 'Файлът е свален.'; }
+  else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+    msgEl.textContent = 'Файлът е свален.';
+  }
+}
+
+/* ---------- Excel ---------- */
+const XC = { no: 'FFB3261E', chk: 'FFB8520F', flag: 'FF8A6A00', ch: 'FF1F5FA8' };
+const BF = { no: 'FFFBE3E1', chk: 'FFFDE6D4', flag: 'FFFFF3CC', ch: 'FFE2EDF9' };
+function sheetName(s) { return s.replace(/[:\\\/?*\[\]]/g, '').slice(0, 31); }
+function addModelSheet(wb, name, m0) {
+  const keep = m0.cols.map((c, i) => c[0] === 'Телефон' ? -1 : i).filter(i => i >= 0);
+  const m = { ...m0, cols: keep.map(i => m0.cols[i]), blocks: m0.blocks.map(b => ({ ...b, rows: b.rows.map(r => ({ ...r, cells: keep.map(i => r.cells[i]) })) })) };
+  const ws = wb.addWorksheet(sheetName(name));
+  const ncol = m.cols.length + 2;
+  ws.columns = m.cols.map(c => ({ width: c[1] + 2 })).concat([{ width: 70 }, { width: 34 }]);
+  const t = ws.addRow([m.title]); t.font = { name: 'Arial', bold: true, size: 13, color: { argb: 'FF1F2A44' } };
+  m.intro.forEach(p => { const r = ws.addRow([p]); r.font = { name: 'Arial', italic: true, size: 9, color: { argb: 'FF595959' } }; });
+  m.blocks.forEach(b => {
+    ws.addRow([]);
+    const br = ws.addRow([b.label + (b.sub ? '   (' + b.sub + ')' : '')]);
+    ws.mergeCells(br.number, 1, br.number, ncol);
+    br.font = { name: 'Arial', bold: true, size: 11, color: { argb: 'FF1F2A44' } };
+    br.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3E9C6' } };
+    const hr = ws.addRow(m.cols.map(c => c[0]).concat(['Защо? (стъпки на решението)', 'Бележка на учебния отдел']));
+    hr.eachCell(c => { c.font = { name: 'Arial', bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F2A44' } }; c.alignment = { wrapText: true, vertical: 'middle' }; });
+    b.rows.forEach(r => {
+      const cells = r.cells.map(c => (typeof c === 'string' && /^\d+(\.\d+)?$/.test(c)) ? Number(c) : c);
+      const row = ws.addRow(cells.concat([r.why.map((w, i) => (i + 1) + ') ' + w).join('\n'), r.s.note || '-']));
+      const col = XC[r.cls];
+      if (r.orange) row.getCell(4).value = row.getCell(4).value + ' (с бележка)';
+      row.eachCell({ includeEmpty: true }, (c, i) => {
+        c.font = { name: 'Arial', size: 10, color: col ? { argb: col } : undefined };
+        c.alignment = { vertical: 'top', wrapText: i === 4 || i > m.cols.length - 2 };
+        c.border = { top: { style: 'thin', color: { argb: 'FFDDDDDD' } } };
+      });
+      [7, 8].forEach(i => { if (typeof row.getCell(i).value === 'number') row.getCell(i).numFmt = '0.00'; });
+      const fb = r.orange ? 'flag' : r.badge;
+      if (BF[fb]) row.getCell(4).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: BF[r.badge] } };
+    });
+  });
+  ws.views = [{ state: 'frozen', xSplit: 3, ySplit: 0 }];
+}
+async function exportXlsx() {
+  const msg = $('expMsg'); msg.textContent = 'Подготвям файла…';
+  try {
+    if (typeof ExcelJS === 'undefined') throw { message: 'библиотеката за Excel не се зареди - проверете интернет връзката и презаредете страницата' };
+    const wb = new ExcelJS.Workbook(); wb.creator = 'Стипендии УниБИТ';
+    const s = wb.addWorksheet('Обобщение');
+    s.columns = [{ width: 36 }, { width: 10 }, { width: 11 }, { width: 13 }, { width: 10 }, { width: 10 }, { width: 9 }, { width: 12 }, { width: 12 }];
+    s.addRow(['Класиране за стипендии по ПМС 90 и Правилата на УниБИТ - зимен семестър 2026/2027']).font = { name: 'Arial', bold: true, size: 13, color: { argb: 'FF1F2A44' } };
+    s.addRow(['Файл: ' + fileName + ' · изготвено: ' + new Date().toLocaleString('bg-BG')]).font = { name: 'Arial', italic: true, size: 9 };
+    s.addRow([]);
+    const h = s.addRow(['Стипендия', 'Бройки', 'Кандидати', 'Одобрени / с право', 'Резерва', 'Свободни', 'Избор', 'За проверка', 'Недопуснати']);
+    h.eachCell(c => { c.font = { name: 'Arial', bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F2A44' } }; c.alignment = { wrapText: true }; });
+    const q = E.quotas;
+    [['По успех', E.succ, q.succ], ['Приоритетни ≥ ' + fmt(P.thr.prio), E.prio, q.prio], ['Приоритетни ≥ ' + fmt(P.thr.prioAlt) + ' (сравнение)', E.prioAlt, q.prio], ['По право - чуждестранни', E.rFor, null], ['По право - неравностойно', E.rDis, null], ['По право - майки и бащи', E.rPar, null], ['Ниски доходи', E.li, q.li], ['Значими постижения', E.ach, q.ach]].forEach(([n, v, qq]) => {
+      const a = v.ok.length;
+      s.addRow([n, qq == null ? '-' : qq, a + v.choice.length + v.check.length + v.no.length, qq == null ? a : Math.min(a, qq), qq == null ? '-' : Math.max(0, a - qq), qq == null ? '-' : Math.max(0, qq - a), v.choice.length, v.check.length, v.no.length]).font = { name: 'Arial', size: 10 };
+    });
+    s.addRow([]); s.addRow(['Получават поне една стипендия: ' + E.students.filter(x => x.got.length).length + ' от ' + E.students.length]).font = { name: 'Arial', bold: true };
+    s.addRow(['Цветове: червено - недопуснат; оранжево - за проверка (извън класирането); жълто - класиран с бележка; синьо - с право на избор. Одобрените и резервите са без цвят.']).font = { name: 'Arial', size: 9, italic: true };
+    const names = { succ: 'По успех', prio: 'Приоритетни ' + fmt(P.thr.prio), alt: 'Приоритетни ' + fmt(P.thr.prioAlt) + ' (сравн.)', for: 'По право - чуждестранни', dis: 'По право - неравностойно', par: 'По право - майки и бащи', li: 'Ниски доходи', ach: 'Значими постижения', cho: 'Избор на стипендия', rev: 'За проверка', nod: 'Недопуснати', all: 'Всички студенти' };
+    MODELS.forEach(m => addModelSheet(wb, names[m.id], m.model));
+    const r = wb.addWorksheet('Правила и параметри'); r.columns = [{ width: 46 }, { width: 70 }];
+    r.addRow(['Правила и параметри, използвани за класирането']).font = { name: 'Arial', bold: true, size: 13, color: { argb: 'FF1F2A44' } };
+    [['Основание', 'Правила за кандидатстване и класиране за стипендии, зимен семестър 2026/2027 (УниБИТ); ПМС № 90/2000'], ['Бройки по успех', q.succ ?? 'не са въведени'], ['Бройки приоритетни', q.prio ?? 'не са въведени'], ['Бройки ниски доходи', q.li ?? 'без ограничение'], ['Бройки значими постижения', q.ach ?? 'без ограничение'],
+     ['Праг по успех', fmt(P.thr.succ)], ['Праг приоритетни (прилаган)', fmt(P.thr.prio) + ' (в текста на Правилата: 5.00)'], ['Праг приоритетни (сравнение)', fmt(P.thr.prioAlt)], ['Праг значими постижения', fmt(P.thr.ach)], ['Праг ниски доходи', fmt(P.thr.li)], ['Праг чуждестранни II+ курс', fmt(P.thr.foreign)],
+     ['МРЗ', fmt(P.mwEur) + ' € (доходът във формуляра се приема в евро)'], ['Семестър', P.semStart + ' - ' + P.semEnd], ['Приоритетни направления', P.prioFields],
+     ['Комбинации', 'по успех + приоритетни - и двете; по право + приоритетни - и двете; значими постижения + по успех/приоритетни - всички; по успех + ниски доходи - една по избор; по право (неравностойно, майки/бащи) + по успех - една по избор; чуждестранни по спогодба - не участват по успех'],
+     ['Класиране', 'по „Успех след проверка“; равен успех - равно място; без проверен успех - „За проверка“']].forEach(x => { const row = r.addRow(x); row.font = { name: 'Arial', size: 10 }; row.getCell(2).alignment = { wrapText: true }; });
+    r.addRow([]); r.addRow(['Речник за бележките на учебния отдел']).font = { name: 'Arial', bold: true };
+    P.dict.filter(d => d.k).forEach(d => r.addRow([d.k, CORE.ACTIONS[d.a]]).font = { name: 'Arial', size: 10 });
+    r.addRow([]); r.addRow(['Изборите на студентите']).font = { name: 'Arial', bold: true };
+    E.choices.forEach(c => r.addRow([c.s.name, c.options.find(o => o[0] === c.cur)[1]]).font = { name: 'Arial', size: 10 });
+    const lg = wb.addWorksheet('Корекции'); lg.columns = [{ width: 34 }, { width: 90 }];
+    lg.addRow(['Корекции, нанесени в приложението след проверката на учебния отдел']).font = { name: 'Arial', bold: true, size: 13, color: { argb: 'FF1F2A44' } };
+    const cl = corrList();
+    if (!cl.length) lg.addRow(['Няма нанесени корекции.']); else cl.forEach(x => { const row = lg.addRow([x.s.name, x.txt]); row.font = { name: 'Arial', size: 10 }; row.getCell(2).alignment = { wrapText: true }; });
+    const buf = await wb.xlsx.writeBuffer();
+    await saveFile(buf, 'Класиране_стипендии_2026_2027.xlsx', msg);
+    document.querySelector('.step[data-s="4"]').className = 'step done';
+  } catch (err) {
+    msg.textContent = err && err.code === 'declined' ? 'Свалянето е отказано.' : 'Неуспешно сваляне: ' + ((err && err.message) || err);
+  }
+}
+$('exp').addEventListener('click', exportXlsx);
+
+bindParams(); recompute();
+}
+
+</script>
+</body>
+</html>
